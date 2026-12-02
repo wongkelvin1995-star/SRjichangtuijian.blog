@@ -1,0 +1,7 @@
+---
+import { STATUS_META, type CompatStatus } from '../data/compat';
+interface Props { status: CompatStatus; short?: boolean }
+const { status, short = false } = Astro.props;
+const m = STATUS_META[status];
+---
+<span class="badge" data-status={status} title={m.desc}><span aria-hidden="true">{m.symbol}</span>{short ? m.short : m.label}</span>

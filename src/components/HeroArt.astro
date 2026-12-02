@@ -1,0 +1,34 @@
+---
+// 原创首屏插画：火箭、行星轨道、稀疏星点。纯 SVG，无位图、无 WebGL。
+---
+<svg viewBox="0 0 420 420" role="img" aria-label="装饰插画：一枚火箭沿行星轨道飞行">
+  <defs>
+    <linearGradient id="ha-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf1ff" /><stop offset="1" stop-color="#a0b5d0" /></linearGradient>
+    <linearGradient id="ha-fin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4" /><stop offset="1" stop-color="#916bff" /></linearGradient>
+    <radialGradient id="ha-planet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a63c9" /><stop offset="1" stop-color="#16233b" /></radialGradient>
+    <linearGradient id="ha-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c063" /><stop offset="1" stop-color="#ff8f8f" stop-opacity="0" /></linearGradient>
+  </defs>
+  <g fill="#eaf1ff">
+    <circle cx="48" cy="70" r="1.6" opacity=".8" /><circle cx="362" cy="52" r="1.2" opacity=".6" /><circle cx="388" cy="230" r="1.8" opacity=".7" />
+    <circle cx="30" cy="300" r="1.2" opacity=".5" /><circle cx="120" cy="388" r="1.500" opacity=".6" /><circle cx="300" cy="372" r="1.1" opacity=".5" /><circle cx="210" cy="28" r="1.3" opacity=".7" />
+  </g>
+  <g class="orbit-a" fill="none" stroke="#293c58" stroke-width="1.5">
+    <ellipse cx="210" cy="210" rx="180" ry="70" transform="rotate(-24 210 210)" />
+    <circle cx="374" cy="137" r="7" fill="#916bff" stroke="none" />
+  </g>
+  <g class="orbit-b" fill="none" stroke="#293c58" stroke-width="1.5" stroke-dasharray="3 7">
+    <ellipse cx="210" cy="210" rx="150" ry="150" />
+    <circle cx="60" cy="210" r="5" fill="#4285f4" stroke="none" />
+  </g>
+  <circle cx="210" cy="210" r="62" fill="url(#ha-planet)" stroke="#293c58" />
+  <path d="M158 196c30-14 74-14 104 0M152 222c34 12 82 12 116 0" fill="none" stroke="#4285f4" stroke-opacity=".35" stroke-width="2" />
+  <g class="rocket-float">
+    <g transform="translate(232 96) rotate(38)">
+      <path d="M0 96c-7 18-7 34 0 52 7-18 7-34 0-52z" fill="url(#ha-flame)" />
+      <path d="M-20 70l-18 26 18-6zM20 70l18 26-18-6z" fill="url(#ha-fin)" />
+      <path d="M0-40c18 18 24 50 20 110h-40c-4-60 2-92 20-110z" fill="url(#ha-body)" />
+      <circle cx="0" cy="14" r="10" fill="#111c30" stroke="#4285f4" stroke-width="3" />
+      <path d="M-13.500 58h27" stroke="#916bff" stroke-width="4" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

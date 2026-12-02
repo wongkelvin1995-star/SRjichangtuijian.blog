@@ -1,0 +1,32 @@
+{
+  "name": "srjichangtuijian-blog",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "data": "node scripts/parse-brands.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "dev": "astro dev",
+    "prebuild": "npm run data && npm run validate",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "crawl": "node scripts/crawl-check.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

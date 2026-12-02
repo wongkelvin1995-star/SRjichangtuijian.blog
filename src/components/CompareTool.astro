@@ -1,0 +1,105 @@
+---
+import { brands, compatForPlan, STATUS_META, PERIODS } from '../lib/brands';
+const data = brands.flatMap((b) =>
+  b.plans.map((p) => {
+    const c = compatForPlan(b, p);
+    return { id: p.id, brand: b.displayName, brandId: b.id, name: p.name, quota: p.quotaText, prices: p.prices, from: p.startingFrom, status: STATUS_META[c.status].label, restrictions: c.restrictions, coupon: b.coupon.code, couponStatus: b.coupon.status === 'user-confirmed-80' ? '8 折（用户确认）' : '折扣未确认' };
+  }),
+);
+const defaults = ['lingdong-p03', 'twilight-p04', '', ''];
+---
+<div class="tool card" data-compare>
+  <p class="muted" style="margin:0">选择 2–4 个套餐并排比较。价格与 <a href="/prices/">价格页</a>、品牌档案来自同一份数据；标价未折扣，折合月价 = 该周期总价 ÷ 月数。</p>
+  <form class="form-grid" data-compare-form>
+    {[0, 1, 2, 3].map((i) => (
+      <div class="field">
+        <label for={`cmp-${i}`}>套餐 {i + 1}{i > 1 ? '（可选）' : ''}</label>
+        <select id={`cmp-${i}`} name={`p${i}`}>
+          <option value="">— 不选择 —</option>
+          {brands.map((b) => (
+            <optgroup label={b.displayName}>
+              {b.plans.map((p) => <option value={p.id} selected={defaults[i] === p.id}>{b.displayName} · {p.name}（{p.quotaText}）</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    ))}
+  </form>
+  <ul class="errors" data-compare-errors role="alert"></ul>
+  <div data-compare-out aria-live="polite">
+    <noscript><p class="empty">对比工具需要启用 JavaScript。未启用时，可在 <a href="/brands/">各品牌档案页</a> 查看完整的静态套餐表。</p></noscript>
+  </div>
+  <script type="application/json" data-compare-data set:html={JSON.stringify({ plans: data, periods: PERIODS }).replace(/</g, '\\u003c')} />
+</div>
+<script>
+  interface P { id: string; brand: string; brandId: string; name: string; quota: string; prices: Record<string, number | null>; from: string[]; status: string; restrictions: string; coupon: string; couponStatus: string }
+  const root = document.querySelector<HTMLElement>('[data-compare]');
+  if (root) {
+    const { plans, periods } = JSON.parse(root.querySelector('[data-compare-data]')!.textContent!) as { plans: P[]; periods: { key: string; label: string; months: number | null }[] };
+    const form = root.querySelector<HTMLFormElement>('[data-compare-form]')!;
+    const out = root.querySelector<HTMLElement>('[data-compare-out]')!;
+    const errs = root.querySelector<HTMLElement>('[data-compare-errors]')!;
+    const money = (n: number) => '¥' + (Number.isInteger(n) ? n : n.toFixed(2));
+    const el = (tag: string, text?: string, cls?: string) => {
+      const e = document.createElement(tag);
+      if (text != null) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const render = () => {
+      const ids = Array.from(form.querySelectorAll('select')).map((s) => s.value).filter(Boolean);
+      const uniq = Array.from(new Set(ids));
+      errs.textContent = '';
+      out.textContent = '';
+      if (uniq.length !== ids.length) errs.appendChild(el('li', '同一个套餐被选择了多次，已按一次处理。'));
+      if (uniq.length < 2) {
+        out.appendChild(el('p', '请至少选择 2 个不同的套餐。', 'empty'));
+        return;
+      }
+      const sel = uniq.map((id) => plans.find((p) => p.id === id)!).filter(Boolean);
+      const wrap = el('div', undefined, 'table-wrap');
+      const table = el('table');
+      const thead = el('thead');
+      const hr = el('tr');
+      hr.appendChild(el('th', '对照项'));
+      sel.forEach((p) => {
+        const th = el('th');
+        const a = document.createElement('a');
+        a.href = `/brands/${p.brandId}/#${p.id}`;
+        a.textContent = `${p.brand} · ${p.name}`;
+        th.appendChild(a);
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      const tbody = el('tbody');
+      const row = (label: string, cell: (p: P) => string) => {
+        const tr = el('tr');
+        const th = el('th', label);
+        th.setAttribute('scope', 'row');
+        tr.appendChild(th);
+        sel.forEach((p) => tr.appendChild(el('td', cell(p))));
+        tbody.appendChild(tr);
+      };
+      row('流量', (p) => p.quota);
+      periods.forEach((pd) => {
+        if (!sel.some((p) => p.prices[pd.key] != null)) return;
+        row(pd.label, (p) => {
+          const v = p.prices[pd.key];
+          if (v == null) return '— 档案未列';
+          const from = p.from.includes(pd.key) ? ' 起' : '';
+          return pd.months && pd.months > 1 ? `${money(v)}${from}（折合 ${money(Math.round((v / pd.months) * 100) / 100)}/月）` : `${money(v)}${from}`;
+        });
+      });
+      row('小火箭订阅证据', (p) => p.status);
+      row('订阅限制说明', (p) => p.restrictions);
+      row('优惠码', (p) => `${p.coupon}（${p.couponStatus}，是否适用该档以结算为准）`);
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      out.appendChild(wrap);
+      out.appendChild(el('p', '以上为公开档案历史标价的并排对照，不是实时报价；订阅证据不属于“已实测”或“官方明确支持”的，都需要自行向客服确认。', 'small muted'));
+    };
+    form.addEventListener('change', render);
+    render();
+  }
+</script>

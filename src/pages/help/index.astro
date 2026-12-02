@@ -1,0 +1,9 @@
+---
+import Hub from '../../components/Hub.astro';
+import { SECTION_ORDER } from '../../lib/pages';
+---
+<Hub path="/help/" h1="小火箭帮助中心" eyebrow="Help Center" crumb="帮助中心" routes={SECTION_ORDER.help} listTitle="按现象查找">
+  <p>小火箭出问题时，原因通常落在五类之一：本地网络、套餐到期或流量耗尽、该套餐没有开放第三方订阅、订阅格式不被识别、DNS 或规则设置。排查的关键是先分清属于哪一类，而不是反复重装应用或更换节点。</p>
+  <p>如果你说不清现象属于哪一种，先用 <a href="/tools/diagnostics/">故障自查助手</a>：它通过几个本地问答给出方向和步骤，不联网检测，也不需要你填写订阅链接。已经知道现象的，直接从下面的列表进入对应文章。</p>
+  <p>有一类“故障”其实不是故障：你购买的套餐本来就不提供 Shadowrocket 可用的订阅。遇到“订阅导入不了”时，除了检查链接，也请到 <a href="/compatibility/">兼容性矩阵</a> 核对该套餐的证据状态，并向服务商客服确认。向客服求助时，描述时间、网络类型和现象即可，不要在公开场合发送订阅链接。</p>
+</Hub>

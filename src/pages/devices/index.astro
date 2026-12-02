@@ -1,0 +1,26 @@
+---
+import Hub from '../../components/Hub.astro';
+import { SECTION_ORDER } from '../../lib/pages';
+import { APPSTORE } from '../../data/appstore';
+---
+<Hub path="/devices/" h1="苹果设备中心" eyebrow="Apple Devices" crumb="苹果设备" routes={SECTION_ORDER.devices} listTitle="按设备阅读">
+  <p>Shadowrocket 只在苹果生态内提供。{APPSTORE.checkedAt} 核对{APPSTORE.storefront}商店页面时，页面列出的设备为 {APPSTORE.devices.join('、')}；各设备的最低系统版本与机型要求，我们没能从页面逐字确认，请以你所在地区商店页面的兼容性信息为准。</p>
+  <p>不同设备上的使用重点并不一样：iPhone 要考虑蜂窝网络下的流量消耗和后台行为；iPad 往往与 iPhone 同时在线，需要核对套餐的设备数限制；Mac 上则先要弄清“小火箭 Mac 版”到底是什么。下面的文章按设备分别说明，并共用同一个前提——订阅能否导入取决于你购买的套餐，而不是设备型号。</p>
+  <p>还没有应用的话，从 <a href="/download/">正版下载说明</a> 开始；还没有订阅的话，先看 <a href="/compatibility/">兼容性矩阵</a>。</p>
+  <section class="block" slot="after" aria-labelledby="dev-table">
+    <h2 id="dev-table">商店页面记录的设备信息</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">设备</th><th scope="col">商店页面是否列出</th><th scope="col">本站说明</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">iPhone</th><td>是</td><td><a href="/devices/iphone/">iPhone 使用要点</a></td></tr>
+          <tr><th scope="row">iPad</th><td>是</td><td><a href="/devices/ipad/">iPad 使用要点</a></td></tr>
+          <tr><th scope="row">Mac</th><td>是</td><td><a href="/devices/mac/">Mac 兼容情况</a>；机型与系统要求未逐字确认</td></tr>
+          <tr><th scope="row">Apple TV</th><td>是</td><td>系统要求未逐字确认，本站暂无专文</td></tr>
+          <tr><th scope="row">Android / Windows</th><td>不适用</td><td>应用只在 App Store 发布，没有官方的 Android 或 Windows 版本</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">核对日期 {APPSTORE.checkedAt}，单次快照，非实时。</p>
+  </section>
+</Hub>

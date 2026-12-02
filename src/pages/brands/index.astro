@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { brands } from '../../lib/brands';
+import { staticPages } from '../../lib/pages';
+const info = staticPages.find((p) => p.path === '/brands/')!;
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '品牌档案' }]}>
+  <span class="eyebrow">Brand Archive</span>
+  <h1>20 家机场品牌档案</h1>
+  <div class="prose">
+    <p>这里按编辑展示顺序收录 20 家机场的档案。每份档案包含公开档案中的套餐标价、优惠码状态、线路说明、第三方测试记录，以及本站最关心的一项：<strong>按套餐标注的 Shadowrocket 订阅证据</strong>。</p>
+    <p>阅读时请记住三点：其一，顺序是编辑安排（前 12 位固定，灵动云为固定主推），不是性能排名；其二，价格是历史标价而非实时报价，年付为一次付清；其三，目前没有任何一个套餐取得“已实测”或“官方明确支持”的兼容证据，卡片上的状态徽标只是告诉你资料里有什么线索、该向客服确认什么。</p>
+    <div class="notice">推广披露：卡片上的“前往”按钮是带邀请参数的商业推广链接。梯子云的指定入口目的品牌尚未核验，暂不提供前往按钮。</div>
+  </div>
+  <div class="brand-grid" style="margin-top:28px">
+    {brands.map((b) => <BrandCard brand={b} heading="h2" />)}
+  </div>
+  <section class="block prose">
+    <h2>接下来可以做什么</h2>
+    <ul>
+      <li>在 <a href="/compatibility/">兼容性矩阵</a> 里按证据状态筛选套餐。</li>
+      <li>用 <a href="/compare/">套餐对比工具</a> 并排比较 2–4 个套餐。</li>
+      <li>用 <a href="/tools/match/">选购匹配助手</a> 按预算与流量筛选。</li>
+      <li>付费前过一遍 <a href="/buy/">购买前检查清单</a>。</li>
+    </ul>
+  </section>
+</Base>

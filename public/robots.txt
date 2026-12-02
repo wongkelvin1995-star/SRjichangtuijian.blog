@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search-index.json
+Disallow: /user/data.json
+
+Sitemap: https://srjichangtuijian.blog/sitemap.xml

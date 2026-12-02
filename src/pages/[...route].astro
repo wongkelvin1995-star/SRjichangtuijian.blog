@@ -1,0 +1,104 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Widgets from '../components/Widgets.astro';
+import UserBtn from '../components/UserBtn.astro';
+import { getArticles, pageMap, SECTION_ORDER, SIDE_GROUP, type PageInfo } from '../lib/pages';
+import { SITE, SECTION_LABEL, abs, toPath } from '../lib/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((entry) => ({ params: { route: entry.data.route }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const path = toPath(d.route);
+const pages = await pageMap();
+const sec = SECTION_LABEL[d.section];
+const isSectionRoot = sec.href === path;
+const crumbs = isSectionRoot ? [{ label: d.h1 }] : [{ label: sec.label, href: sec.href }, { label: d.h1 }];
+const group = SIDE_GROUP[d.section];
+const side = (SECTION_ORDER[group] ?? []).map((r) => pages.get(toPath(r))).filter((p) => p !== undefined);
+const sideHub = { guide: '/guide/', help: '/help/', research: '/research/', devices: '/devices/', prices: '/prices/', subscriptions: '/subscriptions/' }[group];
+const related = d.related.map((r) => pages.get(toPath(r))).filter((p): p is PageInfo => p !== undefined && p.path !== path);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const typeLabel = { official: '官方说明', 'third-party': '第三方公开参考', 'user-data': '用户提供资料', editorial: '编辑整理' } as const;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.h1,
+  description: d.description,
+  inLanguage: 'zh-CN',
+  datePublished: iso(d.published),
+  dateModified: iso(d.updated),
+  mainEntityOfPage: abs(path),
+  author: { '@type': 'Organization', name: `${SITE.name}编辑部`, url: abs('/about/') },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.origin },
+};
+const wideRoutes = ['prices', 'coupons', 'prices/budget', 'prices/billing', 'compare', 'research/speed', 'research/lines', 'subscriptions'];
+---
+<Base title={d.title} description={d.description} path={path} crumbs={crumbs} jsonld={[articleLd]} ogType="article" track={{ kind: ['prices', 'buy', 'compare', 'subscriptions'].includes(d.section) ? '套餐与选购' : '教程', title: d.h1 }}>
+  <div class="doc">
+    <aside class="doc-side" aria-label="栏目导航">
+      <h2>{SECTION_LABEL[group]?.label ?? '相关页面'}</h2>
+      <ul>
+        {sideHub && sideHub !== path && !side.some((p) => p.path === sideHub) && <li><a href={sideHub}>栏目首页</a></li>}
+        {side.map((p) => <li><a href={p.path} aria-current={p.path === path ? 'page' : undefined}>{p.title.split(/[｜？?：:]/)[0]}</a></li>)}
+      </ul>
+    </aside>
+
+    <article class="doc-main">
+      <h1>{d.h1}</h1>
+      <p class="meta-line">
+        <span>{SITE.editor}</span>
+        <span>发布 <time datetime={iso(d.published)}>{iso(d.published)}</time></span>
+        <span>最后实质更新 <time datetime={iso(d.updated)}>{iso(d.updated)}</time></span>
+        <span><a href="/about/">独立第三方 · 含推广披露</a></span>
+      </p>
+      <div class="btn-row user-row" style="margin-bottom:18px">
+        <UserBtn act="bookmark" id={path} name={d.h1} />
+        <button type="button" class="btn user-btn" data-mark-done aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+          <span data-label>标记已读完</span>
+        </button>
+      </div>
+      <div class="read-progress" aria-hidden="true"><span data-progress-bar></span></div>
+      <div class="prose" data-progress-root>
+        <Content />
+      </div>
+
+      <div class={wideRoutes.includes(d.route) ? 'wide' : 'prose'}>
+        <Widgets route={d.route} />
+      </div>
+
+      <section class="block prose" aria-labelledby="src-h">
+        <h2 id="src-h">资料来源与性质</h2>
+        <ul class="sources">
+          {d.sources.map((s) => (
+            <li><span class="tag">{typeLabel[s.type]}</span>{s.url ? <a href={s.url} target="_blank" rel="noopener nofollow">{s.label}</a> : s.label}</li>
+          ))}
+        </ul>
+        <p class="small muted">本站未对任何机场做授权实测；涉及品牌的数字均为公开档案的历史记录。发现错误请到 <a href="/contact/">联系与纠错</a> 告诉我们。</p>
+      </section>
+
+      {related.length > 0 && (
+        <section class="block" aria-labelledby="rel-h">
+          <h2 id="rel-h">相关阅读</h2>
+          <ul class="link-list">
+            {related.map((p) => <li><a href={p.path}>{p.title.split('｜')[0]}<span>{p.summary}</span></a></li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+
+    <nav class="doc-toc" aria-label="本文目录">
+      <h2>本文目录</h2>
+      <ul>
+        {toc.map((h) => <li><a class={h.depth === 3 ? 'l3' : undefined} href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</Base>

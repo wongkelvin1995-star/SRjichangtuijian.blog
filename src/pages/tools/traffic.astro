@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import { staticPages } from '../../lib/pages';
+import { estimateTraffic } from '../../lib/tools';
+const info = staticPages.find((p) => p.path === '/tools/traffic/')!;
+const examples = [
+  { label: '文字网页、聊天为主', mbps: 0.5, hours: 3 },
+  { label: '标清视频', mbps: 1.5, hours: 2 },
+  { label: '高清（1080p）视频', mbps: 5, hours: 2 },
+  { label: '4K 视频', mbps: 20, hours: 1 },
+  { label: '视频会议', mbps: 2, hours: 2 },
+].map((e) => ({ ...e, r: estimateTraffic(e.mbps, e.hours, 30) }));
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '工具', href: '/tools/' }, { label: '流量估算器' }]}>
+  <span class="eyebrow">Traffic Estimator</span>
+  <h1>流量估算器：每月大概要用多少</h1>
+  <div class="prose">
+    <p>用“平均速率 × 使用时长”估算一段时间内的流量消耗，帮助你判断该选 50GB、150GB 还是更大的档位。估算基于你填写的平均值，<strong>不代表真实用量</strong>：实际消耗会受画质自适应、后台同步、系统更新等影响。</p>
+  </div>
+
+  <div class="grid" style="margin-top:24px">
+    <form class="card tool c7" data-traffic novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tf-rate">平均速率（Mbps）</label>
+          <input id="tf-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="tf-rate-h" />
+          <span class="help" id="tf-rate-h">使用期间的平均数据速率，不是带宽上限。</span>
+        </div>
+        <div class="field">
+          <label for="tf-hours">每天使用（小时）</label>
+          <input id="tf-hours" name="hours" type="text" inputmode="decimal" autocomplete="off" value="2" />
+        </div>
+        <div class="field">
+          <label for="tf-days">天数</label>
+          <input id="tf-days" name="days" type="text" inputmode="numeric" autocomplete="off" value="30" />
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn primary" type="submit">估算</button></div>
+      <ul class="errors" data-errors role="alert"></ul>
+      <div class="result" data-result aria-live="polite">
+        <noscript>估算器需要启用 JavaScript。未启用时可参考右侧公式与下方示例表。</noscript>
+      </div>
+    </form>
+    <div class="card c5">
+      <h2>换算方法</h2>
+      <ul>
+        <li>字节数 = 速率（Mbps）× 1,000,000 ÷ 8 × 3600 × 每天小时数 × 天数</li>
+        <li><strong>GB（十进制）</strong>= 字节数 ÷ 10<sup>9</sup>。机场套餐和运营商通常按这个口径标注。</li>
+        <li><strong>GiB（二进制）</strong>= 字节数 ÷ 2<sup>30</sup>。部分系统和软件用这个口径显示，数值会小约 7%。</li>
+      </ul>
+      <p class="small muted">所以同样的用量，在不同界面上可能显示为 100 GB 或约 93.13 GiB，并不是流量被“多扣”。服务商后台按哪种口径统计，以其说明为准。</p>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="ex-h">
+    <h2 id="ex-h">常见场景的 30 天估算示例</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>速率为示意性的平均值，仅用于演示换算，不是任何平台的官方数据。</caption>
+        <thead><tr><th scope="col">场景</th><th scope="col" class="num">平均速率</th><th scope="col" class="num">每天时长</th><th scope="col" class="num">30 天约（GB）</th><th scope="col" class="num">30 天约（GiB）</th></tr></thead>
+        <tbody>
+          {examples.map((e) => <tr><th scope="row">{e.label}</th><td class="num">{e.mbps} Mbps</td><td class="num">{e.hours} 小时</td><td class="num">{e.r.gb}</td><td class="num">{e.r.gib}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">估出用量后，到 <a href="/prices/billing/">计费方式说明</a> 判断选周期包还是一次性流量包，或用 <a href="/tools/match/">选购匹配助手</a> 按流量筛选套餐。流量用完的处理见 <a href="/help/quota/">流量耗尽与订阅过期</a>。</p>
+  </section>
+</Base>
+<script>
+  import { estimateTraffic } from '../../lib/tools';
+  const form = document.querySelector<HTMLFormElement>('[data-traffic]');
+  if (form) {
+    const out = form.querySelector<HTMLElement>('[data-result]')!;
+    const errs = form.querySelector<HTMLElement>('[data-errors]')!;
+    const run = () => {
+      const fd = new FormData(form);
+      const r = estimateTraffic(String(fd.get('rate') ?? ''), String(fd.get('hours') ?? ''), String(fd.get('days') ?? ''));
+      errs.textContent = '';
+      out.textContent = '';
+      if (!r.ok) {
+        r.errors.forEach((e) => { const li = document.createElement('li'); li.textContent = e; errs.appendChild(li); });
+        out.textContent = '请先修正上面的输入。';
+        return;
+      }
+      const dl = document.createElement('dl');
+      const add = (k: string, v: string) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); };
+      add('估算用量（十进制）', `${r.gb} GB`);
+      add('估算用量（二进制）', `${r.gib} GiB`);
+      out.appendChild(dl);
+      const p = document.createElement('p');
+      p.className = 'small muted';
+      p.style.margin = '12px 0 0';
+      p.textContent = '按你填写的平均值换算，不保证与真实使用量一致。建议在估算值上留出余量。';
+      out.appendChild(p);
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    form.addEventListener('input', run);
+    run();
+  }
+</script>

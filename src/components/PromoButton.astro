@@ -1,0 +1,12 @@
+---
+import { isPromoActive, PROMO_UNVERIFIED, type Brand } from '../lib/brands';
+interface Props { brand: Brand; label?: string }
+const { brand, label } = Astro.props;
+const active = isPromoActive(brand);
+const text = label ?? `前往${brand.displayName}（推广链接）`;
+---
+{active ? (
+  <a class="btn primary" href={brand.promoUrl} target="_blank" rel="sponsored nofollow noopener">{text}<span class="sr-only">，在新窗口打开</span></a>
+) : (
+  <span class="btn" role="link" aria-disabled="true" title={PROMO_UNVERIFIED[brand.id]}>入口待核验，暂不提供前往按钮</span>
+)}

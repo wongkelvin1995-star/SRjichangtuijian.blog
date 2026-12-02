@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import { staticPages } from '../../lib/pages';
+import { diagNodes, DIAG_START, type DiagResult } from '../../data/diagnostics';
+const info = staticPages.find((p) => p.path === '/tools/diagnostics/')!;
+const results = diagNodes.filter((n): n is DiagResult => n.kind === 'r');
+const cats = [...new Set(results.map((r) => r.category))];
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '工具', href: '/tools/' }, { label: '故障自查助手' }]}>
+  <span class="eyebrow">Diagnostics</span>
+  <h1>小火箭故障自查助手</h1>
+  <div class="prose">
+    <p>回答几个问题，助手会判断问题更可能出在本地网络、套餐到期、订阅权限、订阅格式、DNS 还是节点与应用设置，并给出对应的排查步骤。它是一棵写在页面里的本地决策树：<strong>不联网、不检测你的设备、不需要订阅链接或账号</strong>，结论只取决于你的回答。</p>
+  </div>
+
+  <div class="card tool" data-diag style="margin-top:24px">
+    <div data-stage aria-live="polite">
+      <noscript><p class="empty">交互式自查需要启用 JavaScript。未启用时，可直接阅读下方的“全部排查结论”。</p></noscript>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" data-back hidden>← 上一步</button>
+      <button class="btn ghost" type="button" data-restart hidden>重新开始</button>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="all-h">
+    <h2 id="all-h">全部排查结论（静态版）</h2>
+    <p class="muted">助手可能给出的所有结论都列在这里，按类别分组，便于直接查阅。</p>
+    {cats.map((c) => (
+      <>
+        <h3 style="margin-top:1.4em">{c}</h3>
+        {results.filter((r) => r.category === c).map((r) => (
+          <details id={r.id}>
+            <summary>{r.title}</summary>
+            <ol>{r.steps.map((s) => <li>{s}</li>)}</ol>
+            <p class="small">延伸阅读：{r.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p>
+          </details>
+        ))}
+      </>
+    ))}
+  </section>
+
+  <script type="application/json" data-nodes set:html={JSON.stringify({ start: DIAG_START, nodes: diagNodes }).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  import type { DiagNode } from '../../data/diagnostics';
+  const root = document.querySelector<HTMLElement>('[data-diag]');
+  const dataEl = document.querySelector('[data-nodes]');
+  if (root && dataEl) {
+    const { start, nodes } = JSON.parse(dataEl.textContent!) as { start: string; nodes: DiagNode[] };
+    const map = new Map(nodes.map((n) => [n.id, n]));
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const restart = root.querySelector<HTMLButtonElement>('[data-restart]')!;
+    const history: string[] = [];
+    const el = (tag: string, text?: string, cls?: string) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const show = (id: string, focus = true) => {
+      const n = map.get(id);
+      stage.textContent = '';
+      if (!n) { stage.appendChild(el('p', '流程数据缺失，请重新开始。', 'empty')); return; }
+      back.hidden = history.length === 0;
+      restart.hidden = history.length === 0;
+      if (n.kind === 'q') {
+        stage.appendChild(el('p', `第 ${history.length + 1} 步`, 'small muted'));
+        const h = el('h2', n.text);
+        h.tabIndex = -1;
+        stage.appendChild(h);
+        if (n.hint) stage.appendChild(el('p', n.hint, 'muted'));
+        const box = el('div', undefined, 'btn-row');
+        n.options.forEach((o) => {
+          const b = el('button', o.label, 'btn') as HTMLButtonElement;
+          b.type = 'button';
+          b.addEventListener('click', () => { history.push(id); show(o.next); });
+          box.appendChild(b);
+        });
+        stage.appendChild(box);
+        if (focus) h.focus();
+      } else {
+        stage.appendChild(el('span', n.category, 'badge'));
+        const h = el('h2', n.title);
+        h.tabIndex = -1;
+        h.style.marginTop = '10px';
+        stage.appendChild(h);
+        const ol = el('ol', undefined, 'steps');
+        n.steps.forEach((s) => ol.appendChild(el('li', s)));
+        stage.appendChild(ol);
+        const p = el('p', '延伸阅读：', 'small');
+        n.links.forEach((l, i) => {
+          if (i) p.appendChild(document.createTextNode(' · '));
+          const a = document.createElement('a'); a.href = l.href; a.textContent = l.label; p.appendChild(a);
+        });
+        stage.appendChild(p);
+        stage.appendChild(el('p', '这是根据你的回答给出的方向，不是对设备或节点的实际检测结果。', 'small muted'));
+        if (focus) h.focus();
+      }
+    };
+    back.addEventListener('click', () => { const prev = history.pop(); if (prev) show(prev); });
+    restart.addEventListener('click', () => { history.length = 0; show(start); });
+    show(start, false);
+  }
+</script>

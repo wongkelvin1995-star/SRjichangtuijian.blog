@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import { staticPages } from '../../lib/pages';
+import { PERIODS, STATUS_META } from '../../lib/brands';
+import { matchRows } from '../../lib/match-rows';
+import { APPSTORE } from '../../data/appstore';
+const info = staticPages.find((p) => p.path === '/tools/match/')!;
+const statusLabels = Object.fromEntries(Object.entries(STATUS_META).map(([k, v]) => [k, v.label]));
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '工具', href: '/tools/' }, { label: '选购匹配助手' }]}>
+  <span class="eyebrow">Plan Matcher</span>
+  <h1>小火箭机场选购匹配助手</h1>
+  <div class="prose">
+    <p>填写预算、周期和需要的流量，助手会从 20 家机场的公开档案套餐里筛选。它的过滤很严格：<strong>只有取得“已实测”或“官方明确支持”证据的套餐才算匹配</strong>；其余条件相符但兼容性未确认的套餐，会单独列在“未确认”区域，供你向客服核实时参考。</p>
+    <p>目前没有任何套餐取得确认兼容的证据，所以当你勾选“必须确认兼容”时，助手会如实告诉你没有匹配，而不是用未确认的套餐凑数。</p>
+  </div>
+
+  <form class="card tool" data-match novalidate style="margin-top:24px">
+    <div class="form-grid">
+      <div class="field">
+        <label for="m-budget">月均预算上限（元）</label>
+        <input id="m-budget" name="budget" type="text" inputmode="decimal" autocomplete="off" value="30" aria-describedby="m-budget-h" />
+        <span class="help" id="m-budget-h">留空表示不限。长周期按总价 ÷ 月数比较；一次性流量包按总价比较。</span>
+      </div>
+      <div class="field">
+        <label for="m-period">付费周期</label>
+        <select id="m-period" name="period">
+          <option value="any">不限</option>
+          {PERIODS.map((p) => <option value={p.key}>{p.label}{p.key === 'oneTime' ? '（不限时流量包）' : ''}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-quota">最低流量（GB）</label>
+        <input id="m-quota" name="quota" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="m-quota-h" />
+        <span class="help" id="m-quota-h">留空表示不限。周期包比较每月额度，一次性包比较总量。可先用 <a href="/tools/traffic/">流量估算器</a>。</span>
+      </div>
+      <div class="field">
+        <label for="m-device">主要设备</label>
+        <select id="m-device" name="device">
+          {APPSTORE.devices.map((d) => <option value={d}>{d}</option>)}
+        </select>
+        <span class="help">兼容性取决于套餐，设备只影响结果下方的提示。</span>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" name="confirmed" checked /> 必须确认兼容 Shadowrocket（已实测或官方明确支持）</label>
+    <div class="btn-row"><button class="btn primary" type="submit">开始匹配</button></div>
+    <ul class="errors" data-errors role="alert"></ul>
+  </form>
+
+  <section class="block" aria-labelledby="m-out-h">
+    <h2 id="m-out-h">匹配结果</h2>
+    <div data-out aria-live="polite">
+      <noscript><p class="empty">匹配助手需要启用 JavaScript。未启用时，可在 <a href="/compatibility/">兼容性矩阵</a> 与 <a href="/prices/">价格页</a> 查看完整的静态表格。</p></noscript>
+    </div>
+  </section>
+
+  <section class="block prose">
+    <h2>助手是怎么筛选的</h2>
+    <ol>
+      <li>把每个套餐在每个有标价的周期上展开成一行，共 {matchRows.length} 行。</li>
+      <li>周期：只保留你选择的周期；选“不限”则全部参与。</li>
+      <li>流量：套餐流量不低于你填写的数值才保留；流量未知的套餐不会被当作满足。</li>
+      <li>预算：用“该周期总价 ÷ 月数”与预算比较；一次性流量包没有月数，直接用总价比较，并在结果中注明。</li>
+      <li>兼容：按证据状态分成“确认兼容”和“未确认”两组，分别按折合月价从低到高排列。这是价格排序，不是推荐排序。</li>
+    </ol>
+    <p><strong>示例：</strong>预算 30 元、流量至少 100GB、周期不限、勾选必须确认兼容——结果是“没有匹配”，并在下方单独列出条件相符但未确认的套餐。取消勾选后，这些套餐仍然显示在“未确认”区域，不会升级为匹配。</p>
+    <p>标价均未折扣，是公开档案的历史记录。看中某个套餐后，请到品牌档案页查看“购买前向客服确认的问题”，再阅读 <a href="/buy/">购买前检查清单</a>。</p>
+  </section>
+
+  <script type="application/json" data-rows set:html={JSON.stringify({ rows: matchRows, labels: statusLabels }).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  import { matchPlans, effectiveMonthly, type MatchRow } from '../../lib/match';
+  const form = document.querySelector<HTMLFormElement>('[data-match]');
+  const dataEl = document.querySelector('[data-rows]');
+  if (form && dataEl) {
+    const { rows, labels } = JSON.parse(dataEl.textContent!) as { rows: MatchRow[]; labels: Record<string, string> };
+    const out = document.querySelector<HTMLElement>('[data-out]')!;
+    const errs = form.querySelector<HTMLElement>('[data-errors]')!;
+    const money = (n: number) => '¥' + (Number.isInteger(n) ? n : n.toFixed(2));
+    const el = (tag: string, text?: string, cls?: string) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const parseOpt = (v: string, name: string, errors: string[]): number | null => {
+      const t = v.trim();
+      if (t === '') return null;
+      const n = Number(t);
+      if (!Number.isFinite(n) || n < 0) { errors.push(`${name}需为不小于 0 的数字，或留空表示不限。`); return null; }
+      return n;
+    };
+    const table = (list: MatchRow[]) => {
+      const wrap = el('div', undefined, 'table-wrap');
+      const t = el('table');
+      const head = el('tr');
+      ['品牌', '套餐', '流量', '周期', '标价', '折合每月', '小火箭订阅证据'].forEach((h) => { const th = el('th', h); th.setAttribute('scope', 'col'); head.appendChild(th); });
+      const thead = el('thead'); thead.appendChild(head); t.appendChild(thead);
+      const tb = el('tbody');
+      list.slice(0, 40).forEach((r) => {
+        const tr = el('tr');
+        const th = el('th'); th.setAttribute('scope', 'row');
+        const a = document.createElement('a'); a.href = `/brands/${r.brandId}/#${r.planId}`; a.textContent = r.brandName; th.appendChild(a);
+        tr.appendChild(th);
+        const m = effectiveMonthly(r);
+        [r.planName, r.quotaText, r.periodLabel, money(r.price), m == null ? '一次性总价，不折月' : money(m), labels[r.status]].forEach((c) => tr.appendChild(el('td', c)));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); wrap.appendChild(t);
+      return wrap;
+    };
+    const run = () => {
+      const fd = new FormData(form);
+      const errors: string[] = [];
+      const budget = parseOpt(String(fd.get('budget') ?? ''), '预算', errors);
+      const quota = parseOpt(String(fd.get('quota') ?? ''), '流量', errors);
+      errs.textContent = '';
+      out.textContent = '';
+      if (errors.length) { errors.forEach((e) => errs.appendChild(el('li', e))); out.appendChild(el('p', '请先修正上面的输入。', 'empty')); return; }
+      const requireConfirmed = fd.get('confirmed') === 'on';
+      const res = matchPlans(rows, { budget, period: String(fd.get('period')), minQuotaGB: quota, requireConfirmed });
+      out.appendChild(el('p', res.message, res.confirmed.length ? 'notice' : 'notice warn'));
+      if (res.confirmed.length) {
+        out.appendChild(el('h3', `确认兼容（${res.confirmed.length}）`));
+        out.appendChild(table(res.confirmed));
+      }
+      if (res.unconfirmed.length) {
+        out.appendChild(el('h3', `条件相符但未确认兼容（${res.unconfirmed.length}，不构成推荐）`));
+        out.appendChild(table(res.unconfirmed));
+        if (res.unconfirmed.length > 40) out.appendChild(el('p', `仅显示折合月价最低的 40 行，其余 ${res.unconfirmed.length - 40} 行可通过收紧条件查看。`, 'small muted'));
+      }
+      const device = String(fd.get('device'));
+      out.appendChild(el('p', `设备提示（${device}）：商店页面的设备列表包含 ${device}；订阅能否导入取决于套餐本身，多设备同时在线前请核对套餐的设备数限制。标价为未折扣的历史记录。`, 'small muted'));
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    form.addEventListener('change', run);
+    run();
+  }
+</script>

@@ -1,0 +1,9 @@
+---
+import Hub from '../../components/Hub.astro';
+import { SECTION_ORDER } from '../../lib/pages';
+---
+<Hub path="/guide/" h1="Shadowrocket 教程路线" eyebrow="Guides" crumb="教程" routes={SECTION_ORDER.guide} listTitle="按使用顺序阅读" ordered>
+  <p>这条路线按照真实的使用顺序排列：先弄清小火箭是什么、从哪里正规获取，再完成安装与第一次连接，然后才是订阅更新、节点切换、规则与 DNS 这些进阶设置。每一篇只解决一件事，互相之间用链接衔接，不需要从头读到尾。</p>
+  <p>开始之前有两个前提。第一，应用本身不带节点，你需要一份自己有权使用的订阅；如果还没有，先读 <a href="/subscriptions/">订阅选购指南</a> 并在 <a href="/compatibility/">兼容性矩阵</a> 里确认目标套餐的证据状态。第二，应用界面会随版本调整，教程描述的是功能的大致位置，文字不一致时以你设备上的实际界面为准。</p>
+  <p>教程里出现的订阅地址全部是占位示例，本站不提供任何节点、账号或免费订阅。遇到问题可以直接跳到 <a href="/help/">帮助中心</a>，或者用 <a href="/tools/diagnostics/">故障自查助手</a> 先定位方向。</p>
+</Hub>

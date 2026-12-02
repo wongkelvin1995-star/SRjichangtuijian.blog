@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { getAllPages, staticPages } from '../lib/pages';
+import { SECTION_LABEL } from '../lib/site';
+const info = staticPages.find((p) => p.path === '/search/')!;
+const all = (await getAllPages()).filter((p) => p.indexable && p.path !== '/');
+const groups = [
+  { label: '选购与价格', keys: ['prices', 'buy', 'compare', 'subscriptions', 'nodes'] },
+  { label: '教程与协议', keys: ['guide', 'protocols', 'download', 'devices'] },
+  { label: '帮助与安全', keys: ['help', 'safety'] },
+  { label: '线路研究', keys: ['research'] },
+  { label: '工具', keys: ['tools'] },
+  { label: '品牌档案', keys: ['brands'] },
+  { label: '本站', keys: ['policy'] },
+];
+---
+<Base title={info.title} description={info.description} path={info.path} noindex crumbs={[{ label: '站内搜索' }]}>
+  <h1>站内搜索</h1>
+  <form class="card tool" role="search" data-search action="/search/" method="get">
+    <div class="field">
+      <label for="q">搜索教程、帮助、品牌与工具</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="例如：订阅更新失败、年付、IEPL、灵动云" aria-describedby="q-h" />
+      <span class="help" id="q-h">支持中文关键词，多个词用空格分隔。搜索在浏览器本地完成，输入内容不会发送到服务器。</span>
+    </div>
+    <div class="btn-row"><button class="btn primary" type="submit">搜索</button></div>
+  </form>
+  <p data-status role="status" aria-live="polite" class="muted" style="margin-top:16px"></p>
+  <div data-results></div>
+
+  <section class="block" aria-labelledby="dir-h">
+    <h2 id="dir-h">全部页面目录</h2>
+    <p class="muted">未启用 JavaScript 或没有找到结果时，可以从这里按栏目浏览。</p>
+    {groups.map((g) => {
+      const items = all.filter((p) => g.keys.includes(p.section));
+      return items.length > 0 && (
+        <>
+          <h3 style="margin-top:1.4em">{g.label}</h3>
+          <ul class="link-list">
+            {items.map((p) => <li><a href={p.path}>{p.title.split('｜')[0]}<span>{SECTION_LABEL[p.section]?.label ?? ''}</span></a></li>)}
+          </ul>
+        </>
+      );
+    })}
+  </section>
+</Base>
+<script>
+  import { searchDocs, type SearchDoc } from '../lib/tools';
+  const form = document.querySelector<HTMLFormElement>('[data-search]');
+  if (form) {
+    const input = form.querySelector<HTMLInputElement>('#q')!;
+    const status = document.querySelector<HTMLElement>('[data-status]')!;
+    const results = document.querySelector<HTMLElement>('[data-results]')!;
+    let docs: SearchDoc[] | null = null;
+    let failed = false;
+    const load = async () => {
+      if (docs || failed) return;
+      try {
+        const res = await fetch('/search-index.json');
+        if (!res.ok) throw new Error(String(res.status));
+        docs = (await res.json()) as SearchDoc[];
+      } catch {
+        failed = true;
+      }
+    };
+    const run = async () => {
+      const q = input.value.trim();
+      results.textContent = '';
+      if (!q) { status.textContent = ''; return; }
+      status.textContent = '正在搜索…';
+      await load();
+      if (!docs) { status.textContent = '搜索索引加载失败，请检查网络后重试，或使用下方的页面目录。'; return; }
+      const hits = searchDocs(docs, q);
+      if (!hits.length) { status.textContent = `没有找到与“${q}”相关的页面。可以换一个更短的关键词，或从下方的页面目录浏览。`; return; }
+      status.textContent = `找到 ${hits.length} 个相关页面：`;
+      for (const h of hits) {
+        const div = document.createElement('div');
+        div.className = 'search-hit';
+        const a = document.createElement('a');
+        a.href = h.url;
+        a.textContent = h.title;
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.style.marginLeft = '10px';
+        tag.textContent = h.section;
+        const p = document.createElement('p');
+        p.textContent = h.snippet;
+        div.append(a, tag, p);
+        results.appendChild(div);
+      }
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      run();
+    });
+    let t = 0;
+    input.addEventListener('input', () => { window.clearTimeout(t); t = window.setTimeout(run, 200); });
+    const initial = new URLSearchParams(location.search).get('q');
+    if (initial) { input.value = initial; run(); }
+  }
+</script>

@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { brands, compatEntries, STATUS_META, STATUS_ORDER, type CompatStatus } from '../lib/brands';
+import { COMPAT_CHECKED_AT, COMPAT_SOURCE } from '../data/compat';
+import { APPSTORE } from '../data/appstore';
+import { staticPages } from '../lib/pages';
+const info = staticPages.find((p) => p.path === '/compatibility/')!;
+const statusOrder: CompatStatus[] = STATUS_ORDER;
+const count = (s: CompatStatus) => compatEntries.filter((e) => e.status === s).length;
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '订阅中心', href: '/subscriptions/' }, { label: '兼容性矩阵' }]}>
+  <span class="eyebrow">Compatibility Matrix</span>
+  <h1>Shadowrocket 订阅兼容性矩阵</h1>
+  <div class="prose">
+    <p>这张矩阵回答一个问题：<strong>某家机场的某一档套餐，有没有证据表明它提供 Shadowrocket 可以导入的订阅？</strong>它不按品牌一概而论，而是逐个套餐标注证据状态、限制与来源。</p>
+    <p>判定规则很保守：只有“已实测”和“官方明确支持”计入确认兼容。机场拥有 iOS 客户端、使用某种协议或支持 Clash，都不会被推导为支持 Shadowrocket；历史上可用也不等于现在可用。当前 {compatEntries.length} 个套餐中确认兼容的为 {count('tested') + count('official')} 个——本站还没有做过授权实测，也没有拿到带套餐说明的官方书面证据，这是如实的结果。</p>
+    <p class="small muted">证据来源：{COMPAT_SOURCE}；核对日期 {COMPAT_CHECKED_AT}。本页不存储也不需要任何订阅链接、token、账号或 IP。</p>
+  </div>
+
+  <section class="block" aria-labelledby="legend-h">
+    <h2 id="legend-h">状态说明</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col" class="num">套餐数</th><th scope="col">计入确认兼容</th></tr></thead>
+        <tbody>
+          {statusOrder.map((s) => (<tr><th scope="row"><StatusBadge status={s} /></th><td>{STATUS_META[s].desc}</td><td class="num">{count(s)}</td><td>{STATUS_META[s].confirmed ? '是' : '否'}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="matrix-h">
+    <h2 id="matrix-h">套餐级矩阵</h2>
+    <form class="card tool" data-cf aria-label="筛选矩阵">
+      <div class="form-grid">
+        <div class="field">
+          <label for="cf-brand">品牌</label>
+          <select id="cf-brand" name="brand">
+            <option value="">全部品牌</option>
+            {brands.map((b) => <option value={b.id}>{b.displayName}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-status">证据状态</label>
+          <select id="cf-status" name="status">
+            <option value="">全部状态</option>
+            <option value="confirmed">仅确认兼容（已实测 / 官方明确支持）</option>
+            {statusOrder.map((s) => <option value={s}>{STATUS_META[s].label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-device">设备</label>
+          <select id="cf-device" name="device">
+            <option value="">全部苹果设备</option>
+            {APPSTORE.devices.map((d) => <option value={d}>{d}</option>)}
+          </select>
+          <span class="help">订阅兼容性取决于套餐而非设备型号，选择设备只会更新下方的设备提示。</span>
+        </div>
+      </div>
+      <p class="small" data-cf-count role="status" aria-live="polite" style="margin:0">显示全部 {compatEntries.length} 个套餐。</p>
+      <p class="small muted" data-cf-device style="margin:0"></p>
+    </form>
+    <p class="empty" data-cf-empty hidden></p>
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <caption>共 {compatEntries.length} 个套餐。未启用 JavaScript 时显示完整列表，筛选不会生成新的网址。</caption>
+        <thead>
+          <tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col">流量</th><th scope="col">证据状态</th><th scope="col">限制</th><th scope="col">协议线索</th><th scope="col">说明</th></tr>
+        </thead>
+        <tbody data-cf-body>
+          {compatEntries.map((e) => (
+            <tr data-brand={e.brandId} data-status={e.status} data-confirmed={e.confirmed ? '1' : '0'}>
+              <th scope="row"><a href={`/brands/${e.brandId}/`}>{e.brandName}</a></th>
+              <td>{e.planName}</td>
+              <td>{e.quotaText}</td>
+              <td><StatusBadge status={e.status} short /></td>
+              <td class="small">{e.restrictions}</td>
+              <td class="small">{e.protocol ?? '未确认'}</td>
+              <td class="small">{e.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block prose">
+    <h2>怎样使用这张矩阵</h2>
+    <ol>
+      <li><strong>先定位套餐，而不是品牌。</strong>同一家机场的不同档位，订阅权限可能不同。以灵动云为例，资料只记载“破晓”“凌霄”两档可以联系客服申请第三方订阅，其余档位按官方客户端使用。</li>
+      <li><strong>把状态当作“该问什么”的提示。</strong>“公开资料提及”说明值得去问；“条件申请”说明要问清申请条件与格式；“历史限制 / 资料冲突”说明要特别确认现在的规则；“未确认”说明没有线索。</li>
+      <li><strong>付费前拿到明确答复。</strong>把套餐名报给客服，问清是否提供 Shadowrocket 可用的订阅、是什么格式。问法见 <a href="/buy/">购买前检查</a>。</li>
+      <li><strong>拿到订阅后自己验证。</strong>按 <a href="/guide/import/">导入教程</a> 操作，失败时对照 <a href="/help/subscription/">订阅失败排查</a>。</li>
+    </ol>
+    <h2>我们如何升级一条记录</h2>
+    <p>一条记录要变成“官方明确支持”，需要品牌官方的书面说明，并且写明适用的套餐；要变成“已实测”，需要本站在获得授权的账户上实际导入并连接，记录日期、设备、系统与应用版本。在那之前，状态不会因为“大家都说能用”而改变。如果你是品牌方并能提供书面证据，请通过 <a href="/contact/">联系与纠错</a> 提交。</p>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-cf]');
+  const body = document.querySelector<HTMLElement>('[data-cf-body]');
+  if (form && body) {
+    const rows = Array.from(body.querySelectorAll<HTMLTableRowElement>('tr'));
+    const countEl = document.querySelector<HTMLElement>('[data-cf-count]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-cf-empty]')!;
+    const devEl = document.querySelector<HTMLElement>('[data-cf-device]')!;
+    const tips: Record<string, string> = {
+      iPhone: 'iPhone：商店页面列出支持。注意蜂窝网络下的流量消耗与套餐设备数限制。',
+      iPad: 'iPad：商店页面列出支持。与 iPhone 同时在线时请核对套餐的设备数限制。',
+      Mac: 'Mac：商店页面的设备列表包含 Mac，具体机型与系统要求以商店兼容性信息为准。',
+      'Apple TV': 'Apple TV：商店页面的设备列表包含 Apple TV，具体系统要求以商店兼容性信息为准。',
+    };
+    const apply = () => {
+      const fd = new FormData(form);
+      const brand = String(fd.get('brand') || '');
+      const status = String(fd.get('status') || '');
+      const device = String(fd.get('device') || '');
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!brand || r.dataset.brand === brand) && (!status || (status === 'confirmed' ? r.dataset.confirmed === '1' : r.dataset.status === status));
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      countEl.textContent = `符合条件的套餐：${shown} / ${rows.length}。`;
+      devEl.textContent = device ? tips[device] ?? '' : '';
+      if (shown === 0) {
+        emptyEl.hidden = false;
+        emptyEl.textContent = status === 'confirmed'
+          ? '没有符合条件的套餐：目前没有任何套餐取得“已实测”或“官方明确支持”的证据。未确认的套餐不会被当作支持显示在这里。'
+          : '没有符合条件的套餐，请调整筛选条件。';
+      } else {
+        emptyEl.hidden = true;
+      }
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+  }
+</script>

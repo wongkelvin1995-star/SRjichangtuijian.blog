@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { staticPages } from '../lib/pages';
+import { brands, compatEntries } from '../lib/brands';
+import { APPSTORE } from '../data/appstore';
+const info = staticPages.find((p) => p.path === '/about/')!;
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '编辑政策与推广披露' }]}>
+  <article class="prose">
+    <h1>编辑政策、资料来源与推广披露</h1>
+    <p class="meta-line"><span>最后实质更新 <time datetime="2026-12-01">2026-12-01</time></span></p>
+
+    <h2 id="who">本站是什么</h2>
+    <p>srjichangtuijian.blog（Shadowrocket 机场推荐）是一个独立的第三方知识与选购站，面向使用 iPhone、iPad、Mac 的读者，回答两类问题：怎样正规获取并使用 Shadowrocket，以及怎样在付费前判断一家机场的某一档套餐是否适合在小火箭里使用。</p>
+    <p>本站<strong>不是</strong> Shadowrocket 的开发者或官方网站，与 Apple 没有关系，也不是任何机场的官方站点。站内提到的应用与品牌名称仅用于指称。内容由“本站编辑部”署名，这是一个匿名的编辑角色，我们不虚构个人作者、资历或从业经历。</p>
+
+    <h2 id="disclosure">商业推广披露</h2>
+    <ul>
+      <li>站内“前往（推广链接）”按钮与表格中的“推广链接”是带邀请参数的商业推广链接，共涉及 {brands.length} 个品牌。读者通过这些链接购买时，本站可能获得佣金；这不会增加你支付的价格。</li>
+      <li>所有推广链接都标注了 <code>rel="sponsored nofollow"</code> 并在新窗口打开。我们没有核验这些链接是否为品牌的官方域名，因此不称它们为“官网”。</li>
+      <li>梯子云的指定入口在公开抓取时标题显示为另一品牌的页面，目的品牌尚未确认；在核验之前，本站保留该记录但不提供前往按钮。</li>
+      <li>推广关系不改变证据标注：兼容性状态、价格与限制说明对所有品牌使用同一套规则。</li>
+    </ul>
+
+    <h2 id="order">展示顺序的含义</h2>
+    <p>品牌的排列是<strong>编辑展示顺序</strong>：前 12 位固定，其中灵动云为固定主推位；第 13–20 位可调整。这个顺序来自编辑与商业安排，不是测速、稳定性、口碑或性价比的排名。本站没有自有的同条件长期实测数据，所以不发布排行榜、评分或“最佳”结论。价格页中按价格排序的表格会明确标注“按价格排序”，同样不代表推荐顺序。</p>
+
+    <h2 id="sources">资料来源与核实方式</h2>
+    <ul>
+      <li><strong>品牌数据</strong>：来自站长提供的 20 家机场合并资料，其内容为公开资料检索与站长确认的优惠码信息，核对日期为 2026-12-01。它不是登录后的实时结算数据，各品牌档案页列出了具体出处的域名。多个公开站点可能互相转载，我们不把重复出现当作独立验证。</li>
+      <li><strong>应用信息</strong>：来自 App Store {APPSTORE.storefront}商店页面，核对于 {APPSTORE.checkedAt}。只展示能从页面逐字确认的字段，未能确认的（{APPSTORE.unverified.join('、')}）明确标为未确认。</li>
+      <li><strong>优惠码</strong>：20 个优惠码均为 8 折，已由站长核验可用（2026-12-02）。核验不代表每一档套餐都适用，也不代表之后一直有效。</li>
+      <li><strong>测试数据</strong>：全部为第三方历史公开报告的摘录。本站目前没有任何自有实测，站内不存在“本站实测”的数字。</li>
+    </ul>
+    <p>处理原则：来源冲突时并列写出而不是挑一个；缺失的字段显示为“—”或“未确认”，不用 0 填充，也不推算；历史记录保留原始日期，不改写成当前状态。</p>
+
+    <h2 id="compat">兼容性证据标准</h2>
+    <p>Shadowrocket 订阅兼容性按套餐标注，共七种状态：已实测、官方明确支持、公开资料提及（未验证）、条件申请、需联系客服、历史限制或资料冲突、未确认。只有前两种计入“确认兼容”。机场拥有 iOS 客户端、使用某种协议或支持 Clash，都不会被推导为支持 Shadowrocket。当前 {compatEntries.length} 个套餐中确认兼容的数量为 0，这是没有证据时应有的结果。详见 <a href="/compatibility/">兼容性矩阵</a>。</p>
+
+    <h2 id="update">更新与纠错</h2>
+    <p>页面上的“最后实质更新”只在内容有实质变化时修改，不会为了显得新而刷新日期。年度专题只有在取得当年的真实证据后才会建立。发现错误或有新的证据，请按 <a href="/contact/">联系与纠错</a> 的说明提交。</p>
+
+    <h2 id="not">本站不做的事</h2>
+    <ul>
+      <li>不提供节点、订阅地址、公开账号、共享 Apple ID、安装包或破解版本。</li>
+      <li>不收集读者的订阅链接、账号、密码或 IP，站内工具全部在浏览器本地运行，见 <a href="/privacy/">隐私说明</a>。</li>
+      <li>不承诺任何平台可访问、任何速度或稳定性，也不承诺搜索排名。</li>
+      <li>不无凭据地指控任何品牌停运或失信。</li>
+    </ul>
+    <p>使用代理工具请遵守你所在地区的法律法规，以及所访问服务的使用条款。</p>
+  </article>
+</Base>

@@ -1,0 +1,35 @@
+---
+import { headlineStatuses, fmt, fmt2, type Brand } from '../lib/brands';
+import StatusBadge from './StatusBadge.astro';
+import CouponBox from './CouponBox.astro';
+import PromoButton from './PromoButton.astro';
+import UserBtn from './UserBtn.astro';
+interface Props { brand: Brand; heading?: 'h2' | 'h3' }
+const { brand: b, heading: H = 'h3' } = Astro.props;
+const statuses = headlineStatuses(b);
+---
+<article class="card glass brand-card" id={`brand-${b.id}`}>
+  <header>
+    <H><a href={`/brands/${b.id}/`}>{b.displayName}</a></H>
+    <span class="rank">编辑展示第 {b.order} 位{b.order === 1 ? ' · 固定主推' : ''}</span>
+  </header>
+  {b.positioning && <p class="small muted" style="margin:0">{b.positioning}</p>}
+  <dl class="kv">
+    <dt>最低记录年付</dt>
+    <dd>{b.minYearly ? <>{fmt(b.minYearly.total)}/年（{b.minYearly.plan}，{b.minYearly.quotaText}），折合 {fmt2(b.minYearly.perMonth)}/月</> : '档案未列年付'}</dd>
+    <dt>最低记录月付</dt>
+    <dd>{b.minMonthly ? <>{fmt(b.minMonthly.price)}/月（{b.minMonthly.plan}，{b.minMonthly.quotaText}）</> : '档案未列月付'}</dd>
+    <dt>小火箭兼容</dt>
+    <dd><div class="badges">{statuses.map((s) => <StatusBadge status={s} short />)}</div></dd>
+  </dl>
+  <CouponBox brand={b} compact />
+  <p class="small muted" style="margin:0">标价为未折扣的公开档案历史价（核对于 {b.checkedAt}），年付为一次付清，非实时在售保证。</p>
+  <div class="btn-row user-row">
+    <UserBtn act="fav" id={b.id} name={b.displayName} />
+    <UserBtn act="cmp" id={b.id} name={b.displayName} />
+  </div>
+  <div class="btn-row">
+    <a class="btn" href={`/brands/${b.id}/`}>查看档案<span class="sr-only">：{b.displayName}</span></a>
+    <PromoButton brand={b} label="前往（推广链接）" />
+  </div>
+</article>

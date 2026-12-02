@@ -1,0 +1,233 @@
+---
+// 文章页正文之后的数据组件。全部在构建时由 brands.json 渲染为静态 HTML。
+import { brands, fmt, fmt2, compatEntries, STATUS_META, STATUS_ORDER, isPromoActive, type CompatStatus } from '../lib/brands';
+import { APPSTORE } from '../data/appstore';
+import StatusBadge from './StatusBadge.astro';
+import CouponBox from './CouponBox.astro';
+import CompareTool from './CompareTool.astro';
+
+interface Props { route: string }
+const { route } = Astro.props;
+
+const byYearly = [...brands].filter((b) => b.minYearly).sort((a, b) => a.minYearly!.perMonth - b.minYearly!.perMonth || a.order - b.order);
+const byMonthly = [...brands].filter((b) => b.minMonthly).sort((a, b) => a.minMonthly!.price - b.minMonthly!.price || a.order - b.order);
+const oneTime = brands.flatMap((b) => b.plans.filter((p) => p.prices.oneTime != null).map((p) => ({ b, p, perGB: p.quotaGB && p.quotaType === 'total' ? fmt2((p.prices.oneTime as number) / p.quotaGB) : '—' })));
+const bigMonthly = brands
+  .flatMap((b) => b.plans.filter((p) => p.quotaType === 'monthly' && (p.quotaGB ?? 0) >= 500 && p.prices.monthly != null).map((p) => ({ b, p })))
+  .sort((x, y) => x.p.prices.monthly! - y.p.prices.monthly!);
+const statusOrder: CompatStatus[] = STATUS_ORDER;
+const statusCount = (s: CompatStatus) => compatEntries.filter((e) => e.status === s).length;
+const line = (b: (typeof brands)[number], label: string) => b.network.find((n) => n.label === label)?.text ?? '资料未列';
+const thirdParty = brands.flatMap((b) => b.evidence.filter((e) => e.kind === 'third-party').map((e) => ({ b, e })));
+const stripUrl = (t: string) => t.replace(/\s*来源：https?:\/\/\S+/g, '').replace(/https?:\/\/\S+/g, '').trim();
+const host = (u: string) => { try { return new URL(u).host; } catch { return u; } };
+---
+{route === 'prices' && (
+  <section class="block" aria-labelledby="w-prices">
+    <h2 id="w-prices">20 家机场最低记录价格一览</h2>
+    <p class="muted">按编辑展示顺序排列，不是价格或性能排名。全部为未折扣的公开档案历史标价，年付为一次付清；点品牌名查看完整套餐表。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">最低记录月付</th><th scope="col" class="num">最低记录年付</th><th scope="col" class="num">年付折月</th><th scope="col" class="num">套餐数</th><th scope="col">核对日期</th></tr></thead>
+        <tbody>
+          {brands.map((b) => (
+            <tr>
+              <th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th>
+              <td>{b.minMonthly ? `${fmt(b.minMonthly.price)}（${b.minMonthly.plan}，${b.minMonthly.quotaText}）` : '—'}</td>
+              <td class="num">{b.minYearly ? `${fmt(b.minYearly.total)}（${b.minYearly.quotaText}）` : '—'}</td>
+              <td class="num">{b.minYearly ? fmt2(b.minYearly.perMonth) : '—'}</td>
+              <td class="num">{b.plans.length}</td>
+              <td>{b.checkedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">光速云、星岛梦等品牌另有不同来源的历史价格口径，详见各自档案页的“资料冲突与注意”。</p>
+  </section>
+)}
+
+{route === 'coupons' && (
+  <section class="block" aria-labelledby="w-coupons">
+    <h2 id="w-coupons">20 家机场优惠码与状态</h2>
+    <p class="muted">20 个优惠码的 8 折均已由站长核验可用（2026-12-02）。能否用于某一档套餐、能否与周期优惠叠加，以结算页为准。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">优惠码</th><th scope="col">状态</th><th scope="col">资料记载的限制</th></tr></thead>
+        <tbody>
+          {brands.map((b) => (
+            <tr>
+              <th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th>
+              <td><CouponBox brand={b} compact /></td>
+              <td>{b.coupon.status === 'user-confirmed-80' ? <span class="badge" data-status="public-mention"><span aria-hidden="true">◆</span>8 折 · 已核验</span> : <span class="badge" data-status="unknown"><span aria-hidden="true">○</span>折扣未确认</span>}</td>
+              <td class="small">{b.coupon.note.replace(/^[^；。]*[；。]\s*/, '')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{route === 'prices/budget' && (
+  <section class="block" aria-labelledby="w-budget">
+    <h2 id="w-budget">按价格排序的最低记录档</h2>
+    <p class="muted">以下两张表按价格从低到高排序，仅用于预算筛选，不代表推荐顺序，也不代表这些低价档开放 Shadowrocket 订阅。</p>
+    <h3>最低记录年付（折合月价从低到高）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col">流量</th><th scope="col" class="num">年付总价</th><th scope="col" class="num">折合每月</th><th scope="col">小火箭订阅证据</th></tr></thead>
+        <tbody>
+          {byYearly.map((b) => {
+            const e = compatEntries.find((x) => x.planId === b.minYearly!.planId)!;
+            return (<tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td>{b.minYearly!.plan}</td><td>{b.minYearly!.quotaText}</td><td class="num">{fmt(b.minYearly!.total)}</td><td class="num">{fmt2(b.minYearly!.perMonth)}</td><td><StatusBadge status={e.status} short /></td></tr>);
+          })}
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:1.4em">最低记录月付（从低到高）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col">流量</th><th scope="col" class="num">月付</th><th scope="col">小火箭订阅证据</th></tr></thead>
+        <tbody>
+          {byMonthly.map((b) => {
+            const e = compatEntries.find((x) => x.planId === b.minMonthly!.planId)!;
+            return (<tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td>{b.minMonthly!.plan}</td><td>{b.minMonthly!.quotaText}</td><td class="num">{fmt(b.minMonthly!.price)}</td><td><StatusBadge status={e.status} short /></td></tr>);
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{route === 'prices/billing' && (
+  <section class="block" aria-labelledby="w-billing">
+    <h2 id="w-billing">档案中的一次性流量包与大流量月付档</h2>
+    <h3>一次性（不限时）流量包</h3>
+    <p class="muted">一次性包按总量计，不按月重置，不能当作月流量比较。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col">总量</th><th scope="col" class="num">一次性价格</th><th scope="col" class="num">每 GB 约</th></tr></thead>
+        <tbody>
+          {oneTime.map((x) => { const b = x.b; const p = x.p; return (
+            <tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td>{p.name}</td><td>{p.quotaText}</td><td class="num">{fmt(p.prices.oneTime)}</td><td class="num">{x.perGB}</td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:1.4em">每月 500GB 及以上的月付档（按月付从低到高）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col">月流量</th><th scope="col" class="num">月付</th></tr></thead>
+        <tbody>
+          {bigMonthly.map((x) => { const b = x.b; const p = x.p; return (
+            <tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td>{p.name}</td><td>{p.quotaText}</td><td class="num">{fmt(p.prices.monthly)}{p.startingFrom.includes('monthly') ? ' 起' : ''}</td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{route === 'compare' && (
+  <>
+    <section class="block" aria-labelledby="w-tool">
+      <h2 id="w-tool">套餐对比工具</h2>
+      <CompareTool />
+    </section>
+    <section class="block" aria-labelledby="w-brands">
+      <h2 id="w-brands">20 家机场编辑档案对照</h2>
+      <p class="muted">顺序为编辑展示顺序（前 12 位固定，灵动云为固定主推），不是测速、稳定性或口碑排名。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" class="num">展示位</th><th scope="col">品牌</th><th scope="col">定位（资料口径）</th><th scope="col" class="num">最低年付折月</th><th scope="col" class="num">最低月付</th><th scope="col">机场协议</th><th scope="col">前往</th></tr></thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td class="num">{b.order}</td>
+                <th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th>
+                <td class="small">{b.positioning}</td>
+                <td class="num">{b.minYearly ? fmt2(b.minYearly.perMonth) : '—'}</td>
+                <td class="num">{b.minMonthly ? fmt(b.minMonthly.price) : '—'}</td>
+                <td class="small">{line(b, '协议')}</td>
+                <td>{isPromoActive(b) ? <a href={b.promoUrl} target="_blank" rel="sponsored nofollow noopener">推广链接<span class="sr-only">：{b.displayName}，新窗口</span></a> : <span class="muted small">入口待核验</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </>
+)}
+
+{route === 'research/speed' && (
+  <section class="block" aria-labelledby="w-evidence">
+    <h2 id="w-evidence">资料中的第三方测试记录（结构化摘录）</h2>
+    <div class="notice warn">本站目前没有导入任何自有原始测速截图，下表全部是第三方历史公开报告的摘要：工具版本与探测目标多数未确认，不是本站实测，不能当作当前速度，也不能跨品牌按同条件排名。延迟数值不能换算成带宽。</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">记录日期</th><th scope="col">第三方记录内容</th><th scope="col">来源站点</th></tr></thead>
+        <tbody>
+          {thirdParty.map((x) => { const b = x.b; const e = x.e; return (
+            <tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td>{e.date ?? '未注明'}</td><td class="small">{stripUrl(e.text)}</td><td class="small">{e.urls.length ? e.urls.map(host).join('、') : '资料未附链接'}</td></tr>
+          ); })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">共 {thirdParty.length} 条第三方记录，覆盖 {new Set(thirdParty.map((x) => x.b.id)).size} 个品牌；来源站点只列域名作出处标注。</p>
+  </section>
+)}
+
+{route === 'research/lines' && (
+  <section class="block" aria-labelledby="w-lines">
+    <h2 id="w-lines">各品牌资料中的线路与协议说法</h2>
+    <p class="muted">以下均为品牌说明或第三方记录的原样摘录，未经独立线路验证，不能据此推导实际体验。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">线路说法</th><th scope="col">协议线索</th></tr></thead>
+        <tbody>
+          {brands.map((b) => (<tr><th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th><td class="small">{line(b, '线路')}</td><td class="small">{line(b, '协议')}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{route === 'subscriptions' && (
+  <section class="block" aria-labelledby="w-status">
+    <h2 id="w-status">本站兼容性状态与当前统计</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col" class="num">套餐数</th><th scope="col">是否计入“确认兼容”</th></tr></thead>
+        <tbody>
+          {statusOrder.map((s) => (<tr><th scope="row"><StatusBadge status={s} /></th><td class="small">{STATUS_META[s].desc}</td><td class="num">{statusCount(s)}</td><td>{STATUS_META[s].confirmed ? '是' : '否'}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">统计覆盖 20 个品牌的 {compatEntries.length} 个套餐。目前“已实测”和“官方明确支持”均为 0，这是如实的结果。<a href="/compatibility/">打开兼容性矩阵逐条查看</a>。</p>
+  </section>
+)}
+
+{(route === 'download' || route === 'guide/install') && (
+  <section class="block" aria-labelledby="w-appstore">
+    <h2 id="w-appstore">App Store 商店页面核对记录</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>核对对象</dt><dd>{APPSTORE.storefront}商店页面，核对日期 {APPSTORE.checkedAt}</dd>
+        <dt>应用名称</dt><dd>{APPSTORE.name}（副标题：{APPSTORE.subtitle}）</dd>
+        <dt>销售方</dt><dd>{APPSTORE.seller}</dd>
+        <dt>当日标价</dt><dd>{APPSTORE.price}（美区；其他地区以当地商店为准）</dd>
+        <dt>页面列出的设备</dt><dd>{APPSTORE.devices.join('、')}</dd>
+        <dt>当日所见版本</dt><dd>{APPSTORE.versionSeen}（会随更新变化）</dd>
+        <dt>大小 / 分级</dt><dd>{APPSTORE.size} / {APPSTORE.ageRating}</dd>
+        <dt>服务器说明</dt><dd>{APPSTORE.serverStatementZh}</dd>
+        <dt>隐私标签</dt><dd>{APPSTORE.privacy}</dd>
+        <dt>未能确认</dt><dd>{APPSTORE.unverified.join('、')}</dd>
+      </dl>
+      <div class="btn-row" style="margin-top:16px">
+        <a class="btn primary" href={APPSTORE.url} target="_blank" rel="noopener">在 App Store 查看 Shadowrocket<span class="sr-only">，新窗口打开</span></a>
+      </div>
+      <p class="small muted" style="margin-top:12px">以上是单次核对的快照，不是实时数据。购买前请在你自己 Apple ID 所在地区的商店页面确认价格、设备与系统要求。</p>
+    </div>
+  </section>
+)}

@@ -1,0 +1,5156 @@
+{
+  "generatedFrom": "source/20家机场核心资料_推广链接完整版.md",
+  "brands": [
+    {
+      "id": "lingdong",
+      "name": "灵动云",
+      "displayName": "灵动云",
+      "english": null,
+      "alias": null,
+      "order": 1,
+      "orderFixed": true,
+      "positioning": "多档周期与独享定制；官方客户端为主要入口",
+      "promoUrl": "https://varnexa.lingdongaff.com/#/?code=cRtb57aR",
+      "officialNote": "另有官方介绍站参考：https://www.lingdongyun.site/（未验证归属）。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "ld888",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "ld888；8 折（优惠 20%，用户已核实）。历史记录：穿云、闲云、惊云、飞云、私人定制不适用；当前适用范围未复核。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥20（拂风，100GB/月）",
+        "minYearlyText": "¥99",
+        "yearlyPerMonthText": "¥8.25"
+      },
+      "minMonthly": {
+        "planId": "lingdong-p01",
+        "plan": "拂风",
+        "price": 20,
+        "quotaText": "100GB/月"
+      },
+      "minYearly": {
+        "planId": "lingdong-p05",
+        "plan": "穿云",
+        "total": 99,
+        "perMonth": 8.25,
+        "quotaText": "70GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥20（拂风，100GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥99/年（穿云，70GB/月），折合 ¥8.25/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "lingdong-p01",
+          "name": "拂风",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 20,
+            "quarterly": 57,
+            "halfYear": 108,
+            "yearly": 204,
+            "twoYear": 384,
+            "threeYear": 540,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p02",
+          "name": "驭浪",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 50,
+            "quarterly": 142.5,
+            "halfYear": 270,
+            "yearly": 510,
+            "twoYear": 960,
+            "threeYear": 1350,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p03",
+          "name": "破晓",
+          "quotaText": "700GB/月",
+          "quotaGB": 700,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 100,
+            "quarterly": 285,
+            "halfYear": 540,
+            "yearly": 1020,
+            "twoYear": 1920,
+            "threeYear": 2700,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p04",
+          "name": "凌霄",
+          "quotaText": "1.5TB/月",
+          "quotaGB": 1500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 180,
+            "quarterly": 513,
+            "halfYear": 972,
+            "yearly": 1836,
+            "twoYear": 3456,
+            "threeYear": 4860,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p05",
+          "name": "穿云",
+          "quotaText": "70GB/月",
+          "quotaGB": 70,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 99,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p06",
+          "name": "闲云",
+          "quotaText": "150GB 总量",
+          "quotaGB": 150,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 199
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p07",
+          "name": "惊云",
+          "quotaText": "400GB 总量",
+          "quotaGB": 400,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 499
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p08",
+          "name": "飞云",
+          "quotaText": "800GB 总量",
+          "quotaGB": 800,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 899
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lingdong-p09",
+          "name": "至尊私人定制",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "品牌运营资料与公开档案的订阅规则一致，但最新具体领取门槛请以客服说明为准。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IEPL/IPLC；常规 BGP 调度（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "香港、台湾、日本、新加坡、美国（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "SS 套餐说明；后台 VLESS 样本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "Windows/macOS/Android 官方客户端；iOS Nextin 以客服指引为准；第三方订阅仅破晓、凌霄联系客户服务申请，其他档使用官方客户端。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "Windows/macOS/Android 官方客户端；iOS Nextin 以客服指引为准；第三方订阅仅破晓、凌霄联系客户服务申请，其他档使用官方客户端。",
+      "evidence": [
+        {
+          "text": "2026-10-23 广州天河 IPCheck.ing（第三方报告）：新加坡节点下载 18.1 Mbps、上传 13.9 Mbps、延迟 26.3 ms。七月批次有跨品牌数据重复疑点，不采用。 来源：https://www.jichangshice.com.cn/test-records/lingdongyun/",
+          "date": "2026-10-23",
+          "urls": [
+            "https://www.jichangshice.com.cn/test-records/lingdongyun/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：月度 100GB 或以上、低用量年包、按量备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/lingdongyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/lingdongyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "twilight",
+      "name": "暮光加速",
+      "displayName": "暮光加速",
+      "english": null,
+      "alias": null,
+      "order": 2,
+      "orderFixed": true,
+      "positioning": "轻量年付、周期订阅和按量包",
+      "promoUrl": "https://varnexa.twilightaff.com/#/?code=luS59IhK",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "mm88",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "mm88；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥20（基础版，120GB/月）",
+        "minYearlyText": "¥109",
+        "yearlyPerMonthText": "¥9.08"
+      },
+      "minMonthly": {
+        "planId": "twilight-p02",
+        "plan": "基础版",
+        "price": 20,
+        "quotaText": "120GB/月"
+      },
+      "minYearly": {
+        "planId": "twilight-p01",
+        "plan": "年付轻量版",
+        "total": 109,
+        "perMonth": 9.08,
+        "quotaText": "70GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥20（基础版，120GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥109/年（年付轻量版，70GB/月），折合 ¥9.08/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "twilight-p01",
+          "name": "年付轻量版",
+          "quotaText": "70GB/月",
+          "quotaGB": 70,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 109,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p02",
+          "name": "基础版",
+          "quotaText": "120GB/月",
+          "quotaGB": 120,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 20,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p03",
+          "name": "标准版",
+          "quotaText": "240GB/月",
+          "quotaGB": 240,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 40,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p04",
+          "name": "旗舰版",
+          "quotaText": "700GB/月",
+          "quotaGB": 700,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 100,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p05",
+          "name": "至尊版",
+          "quotaText": "1.5TB/月",
+          "quotaGB": 1500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 180,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p06",
+          "name": "独享私人定制节点",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p07",
+          "name": "不限时轻量包",
+          "quotaText": "150GB 总量",
+          "quotaGB": 150,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 219
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p08",
+          "name": "不限时标准包",
+          "quotaText": "400GB 总量",
+          "quotaGB": 400,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 529
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "twilight-p09",
+          "name": "不限时大容量包",
+          "quotaText": "800GB 总量",
+          "quotaGB": 800,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 959
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "在售状态、重置细则、活动与付款金额需以购买页确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "年包 IPLC；月档 BGP + 专线出口（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美；宣传另含韩、马、越、菲、泰、印、英、德、法、阿根廷（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "常规月档 SS。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开资料未确认通用订阅规则及各平台专属下载；从账户中心或客服确认。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开资料未确认通用订阅规则及各平台专属下载；从账户中心或客服确认。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 10:00，上海电信、Windows 品牌客户端，60 条、超时 0 条；有效延迟最小/中位/最大 45/69/119 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：120–1500GB 月用量、低频备用、定制出口（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/muguang/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/muguang/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "breezenet",
+      "name": "微风网络",
+      "displayName": "微风网络",
+      "english": null,
+      "alias": null,
+      "order": 3,
+      "orderFixed": true,
+      "positioning": "中高月流量与按量备用",
+      "promoUrl": "https://edp01.breezenetaff.com/#/?code=F0crqQRA",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "weifeng90",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "weifeng90；8 折（优惠 20%，用户已核实）。历史记录：清风、信风、长风不适用；当前适用范围未复核。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（乘风，200GB/月）",
+        "minYearlyText": "¥99",
+        "yearlyPerMonthText": "¥8.25"
+      },
+      "minMonthly": {
+        "planId": "breezenet-p02",
+        "plan": "乘风",
+        "price": 25,
+        "quotaText": "200GB/月"
+      },
+      "minYearly": {
+        "planId": "breezenet-p01",
+        "plan": "清风",
+        "total": 99,
+        "perMonth": 8.25,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（乘风，200GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥99/年（清风，60GB/月），折合 ¥8.25/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "breezenet-p01",
+          "name": "清风",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 99,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p02",
+          "name": "乘风",
+          "quotaText": "200GB/月",
+          "quotaGB": 200,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": 127,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p03",
+          "name": "破风",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 55,
+            "quarterly": null,
+            "halfYear": 280,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p04",
+          "name": "御风",
+          "quotaText": "1.2TB/月",
+          "quotaGB": 1200,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 125,
+            "quarterly": null,
+            "halfYear": 637,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p05",
+          "name": "微风不限时",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p06",
+          "name": "信风不限时",
+          "quotaText": "270GB 总量",
+          "quotaGB": 270,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 200
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "breezenet-p07",
+          "name": "长风不限时",
+          "quotaText": "570GB 总量",
+          "quotaGB": 570,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 370
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "另有公开资料记载乘风 ¥27/月、年包 ¥99/99GB 或 ¥137/100GB，价目与容量存在冲突，不能混用。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC（宣传）（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 历史后台样本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开教程列出 Clash Verge Rev、v2rayN、Shadowrocket 等兼容客户端；实际订阅格式与开放状态须确认。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开教程列出 Clash Verge Rev、v2rayN、Shadowrocket 等兼容客户端；实际订阅格式与开放状态须确认。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 12:00，上海电信、Windows 品牌客户端，52 条、超时 13 条；有效延迟最小/中位/最大 11/28/111 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "历史第三方截图索引：2026-07-19 18:38，MiaoKo / 珠海联通9Gbps，50 个样本、0 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-07-19",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：每月 200GB 起的常规使用或低频流量包（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/weifeng/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/weifeng/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "flycat",
+      "name": "飞猫云",
+      "displayName": "飞猫云",
+      "english": null,
+      "alias": null,
+      "order": 4,
+      "orderFixed": true,
+      "positioning": "学生年包与阶梯流量",
+      "promoUrl": "https://flycat1.flycatvipaff.cc/#/?code=SK6P7LMM",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "flycat888",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "flycat888；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（星耀版，150GB/月）",
+        "minYearlyText": "¥84",
+        "yearlyPerMonthText": "¥7.00"
+      },
+      "minMonthly": {
+        "planId": "flycat-p02",
+        "plan": "星耀版",
+        "price": 25,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "flycat-p01",
+        "plan": "学生版",
+        "total": 84,
+        "perMonth": 7,
+        "quotaText": "50GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（星耀版，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥84/年（学生版，50GB/月），折合 ¥7.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "flycat-p01",
+          "name": "学生版",
+          "quotaText": "50GB/月",
+          "quotaGB": 50,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 84,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p02",
+          "name": "星耀版",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": 127,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p03",
+          "name": "星环版",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 45,
+            "quarterly": null,
+            "halfYear": 229,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p04",
+          "name": "银河版",
+          "quotaText": "600GB/月",
+          "quotaGB": 600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 85,
+            "quarterly": null,
+            "halfYear": 433,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p05",
+          "name": "宇宙版",
+          "quotaText": "1TB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 150,
+            "quarterly": null,
+            "halfYear": 750,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p06",
+          "name": "不限时套餐",
+          "quotaText": "1TB 总量",
+          "quotaGB": 1000,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 680
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flycat-p07",
+          "name": "定制套餐",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 550,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": [
+            "monthly"
+          ]
+        }
+      ],
+      "planNotes": [
+        "定制 ¥550 起。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC 宣传；历史节点标签 IEPL（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "历史后台：港、新、美、日；更多地区未确认（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 后台样本；宣传另列 SS/Trojan。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开公告曾暂停第三方订阅；Windows/macOS/Android/iOS 按官方知识库安装。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开公告曾暂停第三方订阅；Windows/macOS/Android/iOS 按官方知识库安装。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 20:00，上海电信、Windows 品牌客户端，69 条、超时 6 条；有效延迟最小/中位/最大 29/80/345 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "历史第三方截图索引：2026-08-11 08:52，MAI-TEST-BOT / 珠海联通5Gbps，63 个样本、0 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：学生轻量用户、150GB 至 1TB 月用量（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/feimaoyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/feimaoyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "dalaoyun",
+      "name": "大佬云",
+      "displayName": "大佬云",
+      "english": null,
+      "alias": null,
+      "order": 5,
+      "orderFixed": true,
+      "positioning": "多周期和两档一次性流量包",
+      "promoUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=RNCroNb4",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "dly88",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "dly88；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥15（福云限时版，50GB/月）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "dalaoyun-p02",
+        "plan": "福云限时版",
+        "price": 15,
+        "quotaText": "50GB/月"
+      },
+      "minYearly": {
+        "planId": "dalaoyun-p01",
+        "plan": "年付活动包",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥15（福云限时版，50GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥96/年（年付活动包，60GB/月），折合 ¥8.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "dalaoyun-p01",
+          "name": "年付活动包",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p02",
+          "name": "福云限时版",
+          "quotaText": "50GB/月",
+          "quotaGB": 50,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 15,
+            "quarterly": 40,
+            "halfYear": 76,
+            "yearly": 141,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p03",
+          "name": "财云福利版",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 19.99,
+            "quarterly": 53.99,
+            "halfYear": 99.99,
+            "yearly": 188.99,
+            "twoYear": 318.99,
+            "threeYear": 418.99,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p04",
+          "name": "初云进阶版",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": 68,
+            "halfYear": 128,
+            "yearly": 238,
+            "twoYear": 398,
+            "threeYear": 528,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p05",
+          "name": "凌云基础版",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 43,
+            "quarterly": 123,
+            "halfYear": 228,
+            "yearly": 408,
+            "twoYear": 718,
+            "threeYear": 968,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p06",
+          "name": "御云高级版",
+          "quotaText": "600GB/月",
+          "quotaGB": 600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 73,
+            "quarterly": 210,
+            "halfYear": 388,
+            "yearly": 696,
+            "twoYear": 1188,
+            "threeYear": 1588,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p07",
+          "name": "闲云随心包",
+          "quotaText": "200GB 总量",
+          "quotaGB": 200,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 268
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "dalaoyun-p08",
+          "name": "悠云长享包",
+          "quotaText": "500GB 总量",
+          "quotaGB": 500,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 498
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "福云是限时档；季/半年另有 42/81 元记录。财云旧摘要 120GB 与本表 100GB 不同。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC/IEPL，按套餐区分（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 后台样本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "Windows/macOS/Android 专属客户端；iOS Nextin（历史识别码 dly）；公开报告曾支持第三方订阅，当前以客服为准。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "Windows/macOS/Android 专属客户端；iOS Nextin（历史识别码 dly）；公开报告曾支持第三方订阅，当前以客服为准。",
+      "evidence": [
+        {
+          "text": "第三方资料报告 2026-08-04 采集及 08-22 晚高峰复核，缺逐节点原图；不引用速度数值。 来源：https://civetjichang.blog/jichang/jichang-cesu/",
+          "date": "2026-08-04",
+          "urls": [
+            "https://civetjichang.blog/jichang/jichang-cesu/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：50–600GB 月用量、年包与备用流量（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/dalaoyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/dalaoyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "flyv",
+      "name": "FLYV",
+      "displayName": "FLYV",
+      "english": null,
+      "alias": "飞V",
+      "order": 6,
+      "orderFixed": true,
+      "positioning": "周期订阅、大流量与定制",
+      "promoUrl": "https://varnexa.flyvaff.com/#/?code=1SNK0si6",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "fly20",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "fly20；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（入门方案，150GB/月）",
+        "minYearlyText": "¥99",
+        "yearlyPerMonthText": "¥8.25"
+      },
+      "minMonthly": {
+        "planId": "flyv-p02",
+        "plan": "入门方案",
+        "price": 25,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "flyv-p01",
+        "plan": "年付标准轻量版",
+        "total": 99,
+        "perMonth": 8.25,
+        "quotaText": "65GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（入门方案，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥99/年（年付标准轻量版，65GB/月），折合 ¥8.25/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "flyv-p01",
+          "name": "年付标准轻量版",
+          "quotaText": "65GB/月",
+          "quotaGB": 65,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 99,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p02",
+          "name": "入门方案",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": 71.25,
+            "halfYear": 135,
+            "yearly": 255,
+            "twoYear": 480,
+            "threeYear": 675,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p03",
+          "name": "进阶方案",
+          "quotaText": "380GB/月",
+          "quotaGB": 380,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 50,
+            "quarterly": 142.5,
+            "halfYear": 270,
+            "yearly": 510,
+            "twoYear": 960,
+            "threeYear": 1350,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p04",
+          "name": "高端方案",
+          "quotaText": "800GB/月",
+          "quotaGB": 800,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 110,
+            "quarterly": 313.5,
+            "halfYear": 594,
+            "yearly": 1122,
+            "twoYear": 2112,
+            "threeYear": 2970,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p05",
+          "name": "商业方案",
+          "quotaText": "1.8TB/月",
+          "quotaGB": 1800,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 190,
+            "quarterly": 541.5,
+            "halfYear": 1026,
+            "yearly": 1938,
+            "twoYear": 3648,
+            "threeYear": 5130,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p06",
+          "name": "单次小流量包",
+          "quotaText": "130GB 总量",
+          "quotaGB": 130,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 189
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p07",
+          "name": "单次标准流量包",
+          "quotaText": "380GB 总量",
+          "quotaGB": 380,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 479
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p08",
+          "name": "单次精英流量包",
+          "quotaText": "600GB 总量",
+          "quotaGB": 600,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 799
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flyv-p09",
+          "name": "原生IP独享黄金专线",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "在售状态、重置细则、活动与付款金额需以购买页确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IEPL 宣传；独享档按约定（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "未确认统一协议。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "品牌资料列 Windows/macOS/Android/iOS 教程，主推官方客户端；通用订阅未确认。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "品牌资料列 Windows/macOS/Android/iOS 教程，主推官方客户端；通用订阅未确认。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 19:00，上海电信、Windows 品牌客户端，60 条、超时 2 条；有效延迟最小/中位/最大 32/70.5/148 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：150GB 至 1.8TB 月用量或低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/flyv/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/flyv/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "wavenet",
+      "name": "浪网",
+      "displayName": "浪网",
+      "english": null,
+      "alias": null,
+      "order": 7,
+      "orderFixed": true,
+      "positioning": "宽流量档位与按量包",
+      "promoUrl": "https://varnexa.wavenetaff.com/#/?code=83nv1H9D",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "lw888",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "lw888；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥30（入门，150GB/月）",
+        "minYearlyText": "¥119",
+        "yearlyPerMonthText": "¥9.92"
+      },
+      "minMonthly": {
+        "planId": "wavenet-p02",
+        "plan": "入门",
+        "price": 30,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "wavenet-p01",
+        "plan": "年付标准",
+        "total": 119,
+        "perMonth": 9.92,
+        "quotaText": "80GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥30（入门，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥119/年（年付标准，80GB/月），折合 ¥9.92/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "wavenet-p01",
+          "name": "年付标准",
+          "quotaText": "80GB/月",
+          "quotaGB": 80,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 119,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p02",
+          "name": "入门",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 30,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p03",
+          "name": "进阶",
+          "quotaText": "400GB/月",
+          "quotaGB": 400,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 70,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p04",
+          "name": "高端",
+          "quotaText": "800GB/月",
+          "quotaGB": 800,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 120,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p05",
+          "name": "商业",
+          "quotaText": "2TB/月",
+          "quotaGB": 2000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 200,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p06",
+          "name": "定制线路包",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p07",
+          "name": "小流量包",
+          "quotaText": "180GB 总量",
+          "quotaGB": 180,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 239
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p08",
+          "name": "标准流量包",
+          "quotaText": "450GB 总量",
+          "quotaGB": 450,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 569
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "wavenet-p09",
+          "name": "精英流量包",
+          "quotaText": "900GB 总量",
+          "quotaGB": 900,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 1099
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "一次性小包历史限制 1 台，标准包 2 台，精英包未确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "年包 IPLC；月档 BGP + 专线出口（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美；宣传另含韩、马、越、菲、泰、印、英、德、法、阿根廷（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "SS 宣传。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "Windows/macOS 客户端；Android 资料提 v2rayNG、iOS 提 Nextin；通用订阅未确认。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "Windows/macOS 客户端；Android 资料提 v2rayNG、iOS 提 Nextin；通用订阅未确认。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 12:00，上海电信、Windows 品牌客户端，60 条、超时 1 条；有效延迟最小/中位/最大 50/169/1028 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：150GB 至 2TB 月用量；备用包需核对设备限制（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/langwang/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/langwang/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "invisible",
+      "name": "隐形人",
+      "displayName": "隐形人",
+      "english": null,
+      "alias": null,
+      "order": 8,
+      "orderFixed": true,
+      "positioning": "多档周期与独享出口",
+      "promoUrl": "https://varnexa.invisibleaff.com/#/?code=sFTDwta2",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "yxr888",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "yxr888；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥24（白银纪元，144GB/月）",
+        "minYearlyText": "¥109",
+        "yearlyPerMonthText": "¥9.08"
+      },
+      "minMonthly": {
+        "planId": "invisible-p02",
+        "plan": "白银纪元",
+        "price": 24,
+        "quotaText": "144GB/月"
+      },
+      "minYearly": {
+        "planId": "invisible-p01",
+        "plan": "星耀风暴",
+        "total": 109,
+        "perMonth": 9.08,
+        "quotaText": "80GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥24（白银纪元，144GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥109/年（星耀风暴，80GB/月），折合 ¥9.08/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "invisible-p01",
+          "name": "星耀风暴",
+          "quotaText": "80GB/月",
+          "quotaGB": 80,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 109,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p02",
+          "name": "白银纪元",
+          "quotaText": "144GB/月",
+          "quotaGB": 144,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 24,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p03",
+          "name": "黄金序列",
+          "quotaText": "360GB/月",
+          "quotaGB": 360,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 48,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p04",
+          "name": "铂金至臻",
+          "quotaText": "750GB/月",
+          "quotaGB": 750,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 105,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p05",
+          "name": "钻石穹顶",
+          "quotaText": "1600GB/月",
+          "quotaGB": 1600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 185,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p06",
+          "name": "王者定制版",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p07",
+          "name": "一次性小流量",
+          "quotaText": "160GB 总量",
+          "quotaGB": 160,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 229
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p08",
+          "name": "一次性标准流量包",
+          "quotaText": "420GB 总量",
+          "quotaGB": 420,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 549
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "invisible-p09",
+          "name": "一次性精英流量包",
+          "quotaText": "1000GB 总量",
+          "quotaGB": 1000,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 1199
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "前三个常规月档另列季/半年/年周期但金额不详；一次性包设备限制详情为 1/2/3 台，卡片却写不限，需复核。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IEPL 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美；宣传另含韩、阿根廷等（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "未确认统一协议。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "历史后台提供四平台客户端；未确认 Clash/Shadowrocket 通用订阅。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "历史后台提供四平台客户端；未确认 Clash/Shadowrocket 通用订阅。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 19:00，上海电信、Windows 品牌客户端，60 条、超时 2 条；有效延迟最小/中位/最大 10/35/102 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：144–1600GB 月用量或低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/yinxingren/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/yinxingren/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "tiziyun",
+      "name": "梯子云",
+      "displayName": "梯子云",
+      "english": null,
+      "alias": null,
+      "order": 9,
+      "orderFixed": true,
+      "positioning": "阶梯线路与多档流量",
+      "promoUrl": "https://tizi2.lingdongaff.com/#/?code=NSTRhs22",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "tzy888",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "tzy888；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（初阶网络基础视界，125GB/月）",
+        "minYearlyText": "¥89",
+        "yearlyPerMonthText": "¥7.42"
+      },
+      "minMonthly": {
+        "planId": "tiziyun-p02",
+        "plan": "初阶网络基础视界",
+        "price": 25,
+        "quotaText": "125GB/月"
+      },
+      "minYearly": {
+        "planId": "tiziyun-p01",
+        "plan": "天梯随行年度保活",
+        "total": 89,
+        "perMonth": 7.42,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（初阶网络基础视界，125GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥89/年（天梯随行年度保活，60GB/月），折合 ¥7.42/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "tiziyun-p01",
+          "name": "天梯随行年度保活",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 89,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p02",
+          "name": "初阶网络基础视界",
+          "quotaText": "125GB/月",
+          "quotaGB": 125,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": 71.25,
+            "halfYear": 135,
+            "yearly": 255,
+            "twoYear": 480,
+            "threeYear": 675,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p03",
+          "name": "中阶加速极清多线",
+          "quotaText": "350GB/月",
+          "quotaGB": 350,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 60,
+            "quarterly": 171,
+            "halfYear": 324,
+            "yearly": 612,
+            "twoYear": 1152,
+            "threeYear": 1620,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p04",
+          "name": "高阶专线全球智联",
+          "quotaText": "750GB/月",
+          "quotaGB": 750,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 110,
+            "quarterly": 313.5,
+            "halfYear": 594,
+            "yearly": 1122,
+            "twoYear": 2112,
+            "threeYear": 2970,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p05",
+          "name": "顶阶商业全球骨干",
+          "quotaText": "1600GB/月",
+          "quotaGB": 1600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 190,
+            "quarterly": 541.5,
+            "halfYear": 1026,
+            "yearly": 1938,
+            "twoYear": 3648,
+            "threeYear": 5130,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p06",
+          "name": "永不限时轻量包",
+          "quotaText": "120GB 总量",
+          "quotaGB": 120,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 169
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p07",
+          "name": "永不限时标准包",
+          "quotaText": "350GB 总量",
+          "quotaGB": 350,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 449
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p08",
+          "name": "永不限时精英包",
+          "quotaText": "700GB 总量",
+          "quotaGB": 700,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 849
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "tiziyun-p09",
+          "name": "独享定制专线",
+          "quotaText": "客服约定",
+          "quotaGB": null,
+          "quotaType": null,
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": [
+            "monthly"
+          ]
+        }
+      ],
+      "planNotes": [
+        "指定入口 tizi2.lingdongaff.com 的公开抓取标题为灵动云线路检测，目的品牌未确认；保留原链接但发布前必须核实跳转。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "基础中转 / BGP / IEPL / 企业专线，按档区分（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、日、新、美等（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "统一协议未确认。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "各平台安装及第三方订阅开放状态需向品牌客服核实。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "各平台安装及第三方订阅开放状态需向品牌客服核实。",
+      "evidence": [
+        {
+          "text": "第三方截图摘要：2026-11-30 下午，上海电信、Windows 品牌客户端，50 条、超时 2 条；有效延迟最小/中位/最大 51/143.5/479 ms。工具版本与探测目标未确认；未取得本地原图。来源：https://www.jcvpn.blog/topic-reviews-guide",
+          "date": "2026-11-30",
+          "urls": [
+            "https://www.jcvpn.blog/topic-reviews-guide"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：轻量年包、125GB 至 1600GB 月档与备用包（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/tiziyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/tiziyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "worryfree",
+      "name": "无忧连接",
+      "displayName": "无忧连接",
+      "english": null,
+      "alias": "无忧",
+      "order": 10,
+      "orderFixed": true,
+      "positioning": "低门槛年付、多档月付",
+      "promoUrl": "https://wep01.worryfreeaff.com/#/?code=DZHPwBkv",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "woyou666",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "woyou666；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥19（舒心链接，100GB/月）",
+        "minYearlyText": "¥79",
+        "yearlyPerMonthText": "¥6.58"
+      },
+      "minMonthly": {
+        "planId": "worryfree-p02",
+        "plan": "舒心链接",
+        "price": 19,
+        "quotaText": "100GB/月"
+      },
+      "minYearly": {
+        "planId": "worryfree-p01",
+        "plan": "MINI链接",
+        "total": 79,
+        "perMonth": 6.58,
+        "quotaText": "40GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥19（舒心链接，100GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥79/年（MINI链接，40GB/月），折合 ¥6.58/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "worryfree-p01",
+          "name": "MINI链接",
+          "quotaText": "40GB/月",
+          "quotaGB": 40,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 79,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p02",
+          "name": "舒心链接",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 19,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p03",
+          "name": "省心链接",
+          "quotaText": "200GB/月",
+          "quotaGB": 200,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 33,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p04",
+          "name": "真无忧链接专线",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 40,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p05",
+          "name": "随心链接",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 77,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p06",
+          "name": "忘忧链接",
+          "quotaText": "1TB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 117,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p07",
+          "name": "不限时小包",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 98
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p08",
+          "name": "不限时大包",
+          "quotaText": "300GB 总量",
+          "quotaGB": 300,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 288
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "worryfree-p09",
+          "name": "专业级定制",
+          "quotaText": "500GB起/月",
+          "quotaGB": null,
+          "quotaType": null,
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": [
+            "monthly"
+          ]
+        }
+      ],
+      "planNotes": [
+        "一次性包另有 108/298 元的历史版本；退款与试用不作承诺。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC/IEPL 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 后台样本；其他协议仅宣传。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开教程有 Clash Verge Rev、v2rayN、Shadowrocket 等；其他来源称未开放订阅，实际以账户为准。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开教程有 Clash Verge Rev、v2rayN、Shadowrocket 等；其他来源称未开放订阅，实际以账户为准。",
+      "evidence": [
+        {
+          "text": "第三方索引报告 2026-07-18 21:40 有 MiaoKo/喵速测试；未复读原图。 来源：https://jichangceping.biz/benchmarks/",
+          "date": "2026-07-18",
+          "urls": [
+            "https://jichangceping.biz/benchmarks/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：40GB 轻量年包、100GB 至 1TB 月用量（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/wuyoulianjie/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/wuyoulianjie/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "firefly",
+      "name": "Firefly",
+      "displayName": "Firefly",
+      "english": null,
+      "alias": null,
+      "order": 11,
+      "orderFixed": true,
+      "positioning": "轻量年包及 150GB 起月档",
+      "promoUrl": "https://vip02.fireflyaff.com/#/?code=qISCW40b",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "firefly",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "firefly；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（Lite，150GB/月）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "firefly-p02",
+        "plan": "Lite",
+        "price": 25,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "firefly-p01",
+        "plan": "Firefly年付版",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（Lite，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥96/年（Firefly年付版，60GB/月），折合 ¥8.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "firefly-p01",
+          "name": "Firefly年付版",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "firefly-p02",
+          "name": "Lite",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "firefly-p03",
+          "name": "Plus",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 45,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "firefly-p04",
+          "name": "Blaze",
+          "quotaText": "600GB/月",
+          "quotaGB": 600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 85,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "firefly-p05",
+          "name": "Nova",
+          "quotaText": "1TB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 150,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "firefly-p06",
+          "name": "不限时",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "在售状态、重置细则、活动与付款金额需以购买页确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC/IEPL 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、美、新、马、日（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "未确认统一协议。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "四平台专属下载未核实；订阅开放资料冲突，以账户及客服为准。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "四平台专属下载未核实；订阅开放资料冲突，以账户及客服为准。",
+      "evidence": [
+        {
+          "text": "第三方索引记录 2026-07-18 20:35 珠海联通 9Gbps、32线程历史测试。 来源：https://jichangblog.org/updates/",
+          "date": "2026-07-18",
+          "urls": [
+            "https://jichangblog.org/updates/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：轻量年包、影音和高流量候选（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/firefly/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/firefly/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "quanqiuyun",
+      "name": "全球云",
+      "displayName": "全球云",
+      "english": null,
+      "alias": null,
+      "order": 12,
+      "orderFixed": true,
+      "positioning": "多档 BGP 套餐和一次性包",
+      "promoUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0S8ZW2TQ",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "qq88",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "qq88；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥20（BGP入门，120GB/月）",
+        "minYearlyText": "¥99",
+        "yearlyPerMonthText": "¥8.25"
+      },
+      "minMonthly": {
+        "planId": "quanqiuyun-p02",
+        "plan": "BGP入门",
+        "price": 20,
+        "quotaText": "120GB/月"
+      },
+      "minYearly": {
+        "planId": "quanqiuyun-p01",
+        "plan": "轻量版",
+        "total": 99,
+        "perMonth": 8.25,
+        "quotaText": "59GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥20（BGP入门，120GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥99/年（轻量版，59GB/月），折合 ¥8.25/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "quanqiuyun-p01",
+          "name": "轻量版",
+          "quotaText": "59GB/月",
+          "quotaGB": 59,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 99,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p02",
+          "name": "BGP入门",
+          "quotaText": "120GB/月",
+          "quotaGB": 120,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 20,
+            "quarterly": 54,
+            "halfYear": 102,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p03",
+          "name": "BGP进阶",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 40,
+            "quarterly": 108,
+            "halfYear": 204,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p04",
+          "name": "BGP高端",
+          "quotaText": "700GB/月",
+          "quotaGB": 700,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 100,
+            "quarterly": 270,
+            "halfYear": 510,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p05",
+          "name": "BGP商业",
+          "quotaText": "1.5TB/月",
+          "quotaGB": 1500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 180,
+            "quarterly": 486,
+            "halfYear": 918,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p06",
+          "name": "不限时轻量包",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p07",
+          "name": "不限时标准包",
+          "quotaText": "400GB 总量",
+          "quotaGB": 400,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 360
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p08",
+          "name": "不限时大容量包",
+          "quotaText": "800GB 总量",
+          "quotaGB": 800,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 700
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "quanqiuyun-p09",
+          "name": "独享私人专线",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": [
+            "monthly"
+          ]
+        }
+      ],
+      "planNotes": [
+        "59GB 年包为当前选用档案口径，其他版本不同。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "BGP + 专线出口；IEPL 说法未独立核实（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "历史后台：港、台、新、美、日（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 后台样本；SS 宣传。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开教程有兼容 VLESS 客户端、亦有专属客户端说法；按套餐确认订阅。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开教程有兼容 VLESS 客户端、亦有专属客户端说法；按套餐确认订阅。",
+      "evidence": [
+        {
+          "text": "历史第三方截图索引：2026-08-11 15:50，MAI-TEST-BOT / 珠海联通5Gbps，62 个样本、3 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：120GB 至 1.5TB 月用量、低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/quanqiuyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/quanqiuyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "v2yun",
+      "name": "唯兔云",
+      "displayName": "唯兔云",
+      "english": null,
+      "alias": "V2云",
+      "order": 13,
+      "orderFixed": false,
+      "positioning": "低价年包、灵活周期和总量包",
+      "promoUrl": "https://fast.v2yunvipaff.com/#/?code=oRLBciX6",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "rabbit",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "rabbit；8 折（优惠 20%，用户已核实）。适用套餐及有效性以实际结算为准；以下标价未叠加优惠。"
+      },
+      "index": {
+        "minMonthlyText": "¥14.9（节假日限时月付，100GB/月）",
+        "minYearlyText": "¥79.9",
+        "yearlyPerMonthText": "¥6.66"
+      },
+      "minMonthly": {
+        "planId": "v2yun-p03",
+        "plan": "节假日限时月付",
+        "price": 14.9,
+        "quotaText": "100GB/月"
+      },
+      "minYearly": {
+        "planId": "v2yun-p02",
+        "plan": "年付优惠套餐",
+        "total": 79.9,
+        "perMonth": 6.66,
+        "quotaText": "45GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥14.9（节假日限时月付，100GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥79.9/年（年付优惠套餐，45GB/月），折合 ¥6.66/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "v2yun-p01",
+          "name": "年付超值套餐",
+          "quotaText": "75GB/月",
+          "quotaGB": 75,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 120,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p02",
+          "name": "年付优惠套餐",
+          "quotaText": "45GB/月",
+          "quotaGB": 45,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 79.9,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p03",
+          "name": "节假日限时月付",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 14.9,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p04",
+          "name": "精通版",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 19.9,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p05",
+          "name": "流畅版",
+          "quotaText": "200GB/月",
+          "quotaGB": 200,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 29.9,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p06",
+          "name": "专业版",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 59.9,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p07",
+          "name": "超尊版",
+          "quotaText": "1.4TB/月",
+          "quotaGB": 1400,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 119.9,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p08",
+          "name": "永久不限时100GB",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p09",
+          "name": "永久不限时200GB",
+          "quotaText": "200GB 总量",
+          "quotaGB": 200,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 160
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "v2yun-p10",
+          "name": "永久不限时500GB",
+          "quotaText": "500GB 总量",
+          "quotaGB": 500,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 340
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "限时 ¥14.9 档在售未确认；超尊版另有 1TB 旧记录；另见历史季/半年/年价，勿与不同版本混用。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC/IEPL 与备用直连宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美、马、德等（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS/SS 资料有不同版本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开资料称提供兼容客户端；实际订阅格式与当前政策以后台为准。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开资料称提供兼容客户端；实际订阅格式与当前政策以后台为准。",
+      "evidence": [
+        {
+          "text": "历史第三方截图索引：2026-08-11 13:55，MAI-TEST-BOT / 珠海联通5Gbps，53 个样本、0 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：低预算、150–500GB 月用量及备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/weituyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/weituyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "u1s1",
+      "name": "U1S1",
+      "displayName": "U1S1",
+      "english": null,
+      "alias": "有一说一",
+      "order": 14,
+      "orderFixed": false,
+      "positioning": "学生年包与多档周期",
+      "promoUrl": "https://pkdj7.vipaff.cc/#/?code=BTu09GMB",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "U1S1",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "U1S1；8 折（优惠 20%，用户已核实）。适用套餐及有效性以实际结算为准；以下标价未叠加优惠。"
+      },
+      "index": {
+        "minMonthlyText": "¥20（普通人真够了包，120GB/月）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "u1s1-p02",
+        "plan": "普通人真够了包",
+        "price": 20,
+        "quotaText": "120GB/月"
+      },
+      "minYearly": {
+        "planId": "u1s1-p01",
+        "plan": "就是好用包",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥20（普通人真够了包，120GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥96/年（就是好用包，60GB/月），折合 ¥8.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "u1s1-p01",
+          "name": "就是好用包",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "u1s1-p02",
+          "name": "普通人真够了包",
+          "quotaText": "120GB/月",
+          "quotaGB": 120,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 20,
+            "quarterly": 54,
+            "halfYear": 102,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "u1s1-p03",
+          "name": "你以为用不到包",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 40,
+            "quarterly": 108,
+            "halfYear": 204,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "u1s1-p04",
+          "name": "瘾大就拉满包",
+          "quotaText": "700GB/月",
+          "quotaGB": 700,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 100,
+            "quarterly": 270,
+            "halfYear": 510,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "u1s1-p05",
+          "name": "我全都要包",
+          "quotaText": "1.5TB/月",
+          "quotaGB": 1500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 180,
+            "quarterly": 486,
+            "halfYear": 918,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "u1s1-p06",
+          "name": "定制包",
+          "quotaText": "客服约定",
+          "quotaGB": null,
+          "quotaType": null,
+          "quotaNote": null,
+          "prices": {
+            "monthly": 600,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": [
+            "monthly"
+          ]
+        }
+      ],
+      "planNotes": [
+        "在售状态、重置细则、活动与付款金额需以购买页确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "BGP + IEPL 出口宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、美、日、新、台、马、俄（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "后台 VLESS；套餐 SS 宣传。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开教程列 Clash Verge Rev、v2rayN、Shadowrocket 等；须取得兼容订阅。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开教程列 Clash Verge Rev、v2rayN、Shadowrocket 等；须取得兼容订阅。",
+      "evidence": [
+        {
+          "text": "历史第三方截图索引：2026-08-11 22:33，MAI-TEST-BOT / 珠海联通5Gbps，62 个样本、4 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：60GB 年包、120GB 至 1.5TB 周期用量（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/u1s1/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/u1s1/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "sogo",
+      "name": "Sogo云",
+      "displayName": "Sogo云",
+      "english": null,
+      "alias": null,
+      "order": 15,
+      "orderFixed": false,
+      "positioning": "小包与多档周期、总量包",
+      "promoUrl": "https://jbvfh.sogotztz2.sbs/#/?code=N5RI4FQU",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "SOGO10000",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "SOGO10000；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥15（小包月付版，60GB/月）",
+        "minYearlyText": "¥98",
+        "yearlyPerMonthText": "¥8.17"
+      },
+      "minMonthly": {
+        "planId": "sogo-p01",
+        "plan": "小包月付版",
+        "price": 15,
+        "quotaText": "60GB/月"
+      },
+      "minYearly": {
+        "planId": "sogo-p02",
+        "plan": "小包年付版",
+        "total": 98,
+        "perMonth": 8.17,
+        "quotaText": "30GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥15（小包月付版，60GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥98/年（小包年付版，30GB/月），折合 ¥8.17/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "sogo-p01",
+          "name": "小包月付版",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 15,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p02",
+          "name": "小包年付版",
+          "quotaText": "30GB/月",
+          "quotaGB": 30,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 98,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p03",
+          "name": "基础版",
+          "quotaText": "120GB/月",
+          "quotaGB": 120,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p04",
+          "name": "优选版",
+          "quotaText": "250GB/月",
+          "quotaGB": 250,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 45,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p05",
+          "name": "强化版",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 80,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p06",
+          "name": "顶配版",
+          "quotaText": "1000GB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 150,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p07",
+          "name": "基础餐不限时版",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 120
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p08",
+          "name": "优选餐不限时版",
+          "quotaText": "250GB 总量",
+          "quotaGB": 250,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 220
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p09",
+          "name": "强化餐不限时版",
+          "quotaText": "500GB 总量",
+          "quotaGB": 500,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 450
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "sogo-p10",
+          "name": "至尊餐不限时版",
+          "quotaText": "1000GB 总量",
+          "quotaGB": 1000,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 850
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "年包另有 60GB，基础另有 150GB，优选另有 350GB 的历史口径；当前不能确定。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IEPL 中转；另有 IPLC 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、马、美等（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 宣传。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "平台客户端及通用订阅权限需向客服确认。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "平台客户端及通用订阅权限需向客服确认。",
+      "evidence": [
+        {
+          "text": "历史第三方截图索引：2026-08-11 18:57，MAI-TEST-BOT / 珠海联通5Gbps，62 个样本、4 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：轻量用户、120GB 至 1TB 月用量、低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/sogoyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/sogoyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "kuajie",
+      "name": "跨界云",
+      "displayName": "跨界云",
+      "english": null,
+      "alias": null,
+      "order": 16,
+      "orderFixed": false,
+      "positioning": "大流量周期与两档年包",
+      "promoUrl": "https://vip02.kuajieaff.com/#/?code=JwJ3erLP",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "kuajie",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "kuajie；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥20（轻云Lite，120GB/月）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "kuajie-p03",
+        "plan": "轻云Lite",
+        "price": 20,
+        "quotaText": "120GB/月"
+      },
+      "minYearly": {
+        "planId": "kuajie-p01",
+        "plan": "跨界年付版",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥20（轻云Lite，120GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥96/年（跨界年付版，60GB/月），折合 ¥8.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "kuajie-p01",
+          "name": "跨界年付版",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p02",
+          "name": "年付版",
+          "quotaText": "100GB/月",
+          "quotaGB": 100,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 150,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p03",
+          "name": "轻云Lite",
+          "quotaText": "120GB/月",
+          "quotaGB": 120,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 20,
+            "quarterly": 43,
+            "halfYear": 102,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p04",
+          "name": "跃云Leap",
+          "quotaText": "330GB/月",
+          "quotaGB": 330,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 40,
+            "quarterly": null,
+            "halfYear": 204,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p05",
+          "name": "凌云Soar",
+          "quotaText": "830GB/月",
+          "quotaGB": 830,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 90,
+            "quarterly": null,
+            "halfYear": 459,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p06",
+          "name": "无界Infinity",
+          "quotaText": "1.8TB/月",
+          "quotaGB": 1800,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 130,
+            "quarterly": null,
+            "halfYear": 663,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "kuajie-p07",
+          "name": "跨界不限时包",
+          "quotaText": "300GB 总量",
+          "quotaGB": 300,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 200
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "轻云季付 43 为历史特惠；另有资料称无不限时包，当前在售状态需核实。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、新、日、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 后台样本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "公开教程列 Clash Verge Rev、v2rayN、Shadowrocket 等；依账户开放订阅。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "公开教程列 Clash Verge Rev、v2rayN、Shadowrocket 等；依账户开放订阅。",
+      "evidence": [
+        {
+          "text": "第三方报告 2026-07-19 16:18 珠海联通 MiaoKo 批量测试，49/50 个节点取得有效速度。 来源：https://dengcloud.blog/",
+          "date": "2026-07-19",
+          "urls": [
+            "https://dengcloud.blog/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：120GB 至 1.8TB 月用量与轻量年包（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/kuajieyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/kuajieyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "flashleap",
+      "name": "闪跃",
+      "displayName": "闪跃",
+      "english": null,
+      "alias": "FlashLeap",
+      "order": 17,
+      "orderFixed": false,
+      "positioning": "轻量年付与四档月付",
+      "promoUrl": "https://vip02.flashleapaff.com/#/?code=3davlewm",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "shanyue",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "shanyue；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥24（闪动Flicker，150GB/月）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "flashleap-p02",
+        "plan": "闪动Flicker",
+        "price": 24,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "flashleap-p01",
+        "plan": "闪跃年付版",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥24（闪动Flicker，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥96/年（闪跃年付版，60GB/月），折合 ¥8.00/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "flashleap-p01",
+          "name": "闪跃年付版",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flashleap-p02",
+          "name": "闪动Flicker",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 24,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flashleap-p03",
+          "name": "飞跃Leap",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 44,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flashleap-p04",
+          "name": "瞬移Teleport",
+          "quotaText": "600GB/月",
+          "quotaGB": 600,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 84,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "flashleap-p05",
+          "name": "跃迁Warp",
+          "quotaText": "1TB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 134,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "未查到一次性包可靠价格。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、美、新、马、日（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "公开资料称通用订阅，具体协议未知。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "四平台官方客户端；Clash 有客服申请与仅官方客户端两种说法，以客服为准。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "四平台官方客户端；Clash 有客服申请与仅官方客户端两种说法，以客服为准。",
+      "evidence": [
+        {
+          "text": "第三方报告 2026-07-18 21:18 MiaoKo 4.7.0 / 珠海联通9Gbps / 32线程，49/50 节点取得有效速度。 来源：https://dengcloud.blog/",
+          "date": "2026-07-18",
+          "urls": [
+            "https://dengcloud.blog/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：150GB 至 1TB 月用量及轻量年包（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/shanyue/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/shanyue/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "civet",
+      "name": "灵猫网络",
+      "displayName": "灵猫网络",
+      "english": null,
+      "alias": "灵猫",
+      "order": 18,
+      "orderFixed": false,
+      "positioning": "小额年包、两档周期与一次性包",
+      "promoUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+      "officialNote": "独立官方域名未确认；以指定入口的实际目的地为准。",
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "lingmao",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "lingmao；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（Small，150GB/月）",
+        "minYearlyText": "¥85",
+        "yearlyPerMonthText": "¥7.08"
+      },
+      "minMonthly": {
+        "planId": "civet-p02",
+        "plan": "Small",
+        "price": 25,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "civet-p01",
+        "plan": "年付小包",
+        "total": 85,
+        "perMonth": 7.08,
+        "quotaText": "45GB/月"
+      },
+      "referenceLines": [
+        "最低已记录月付：¥25（Small，150GB/月）；活动档不保证在售。",
+        "最低已记录年付及折月：¥85/年（年付小包，45GB/月），折合 ¥7.08/月（一次付清，非月付）。"
+      ],
+      "plans": [
+        {
+          "id": "civet-p01",
+          "name": "年付小包",
+          "quotaText": "45GB/月",
+          "quotaGB": 45,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 85,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "civet-p02",
+          "name": "Small",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": 65,
+            "halfYear": null,
+            "yearly": 195,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "civet-p03",
+          "name": "Big",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 45,
+            "quarterly": 125,
+            "halfYear": null,
+            "yearly": 295,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "civet-p04",
+          "name": "不限时Small",
+          "quotaText": "100GB 总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "civet-p05",
+          "name": "不限时Big",
+          "quotaText": "500GB 总量",
+          "quotaGB": 500,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 350
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "civet-p06",
+          "name": "定制大流量",
+          "quotaText": "客服约定",
+          "quotaGB": null,
+          "quotaType": null,
+          "quotaNote": null,
+          "prices": {
+            "monthly": 999,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "年包月重置说明在其他资料有缺口，购买前确认。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "IPLC 宣传（品牌说明/第三方记录，非独立线路验证）。"
+        },
+        {
+          "label": "地区",
+          "text": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。"
+        },
+        {
+          "label": "协议",
+          "text": "VLESS 历史状态页样本。"
+        },
+        {
+          "label": "客户端与订阅",
+          "text": "Windows/macOS/Android/iOS 统一客户端；历史公告曾暂停通用订阅，需确认最新规则。"
+        },
+        {
+          "label": "设备/速率",
+          "text": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。"
+        },
+        {
+          "label": "售后",
+          "text": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+        }
+      ],
+      "clientNote": "Windows/macOS/Android/iOS 统一客户端；历史公告曾暂停通用订阅，需确认最新规则。",
+      "evidence": [
+        {
+          "text": "历史第三方截图索引：2026-08-11 18:45，MAI-TEST-BOT / 珠海联通5Gbps，54 个样本、5 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+          "date": "2026-08-11",
+          "urls": [
+            "https://jichanga.world/brands/"
+          ],
+          "kind": "third-party"
+        },
+        {
+          "text": "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。",
+          "date": null,
+          "urls": [],
+          "kind": "own-missing"
+        }
+      ],
+      "scenarios": [
+        "候选用户：45GB 轻量年包、150/300GB 周期用量或低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+        "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+      ],
+      "sources": [
+        {
+          "text": "套餐、线路、设备的主要公开档案：机场日志品牌页（https://jichangrizhi.blog/airports/lingmaoyun/）（历史参考，非独立官方验证）。",
+          "urls": [
+            "https://jichangrizhi.blog/airports/lingmaoyun/"
+          ]
+        },
+        {
+          "text": "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+          "urls": []
+        },
+        {
+          "text": "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+          "urls": []
+        },
+        {
+          "text": "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "lightspeed",
+      "name": "光速云",
+      "displayName": "光速云 LightSpeed",
+      "english": "LightSpeed",
+      "alias": null,
+      "order": 19,
+      "orderFixed": false,
+      "positioning": "轻量年付、多档月付及一次性流量包的综合网络代理服务；2020 年运营为品牌资料说法，未独立核实。",
+      "promoUrl": "https://mdlky.gsyaff.com/#/?code=F7n0RNQb",
+      "officialNote": null,
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "AMM",
+        "discountRate": 0.8,
+        "status": "user-confirmed-80",
+        "note": "AMM；8 折（用户已核实，优惠20%）；具体适用范围以结算为准，历史资料称部分年付及特价包不参与。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（极速版，168GB/月；历史另有更低价）",
+        "minYearlyText": "¥99（另有¥90记录）",
+        "yearlyPerMonthText": "¥8.25（另有¥7.50记录）"
+      },
+      "minMonthly": {
+        "planId": "lightspeed-p02",
+        "plan": "极速版",
+        "price": 25,
+        "quotaText": "168GB/月"
+      },
+      "minYearly": {
+        "planId": "lightspeed-p01",
+        "plan": "轻量版",
+        "total": 99,
+        "perMonth": 8.25,
+        "quotaText": "69GB/月（另有59GB记录）"
+      },
+      "referenceLines": [
+        "主要参考档：近期公开档案（11月23日更新）最低记录常规月付 ¥25（168GB/月），轻量年付 ¥99，折合 ¥8.25/月。以下为该档案标价，非实时在售确认。"
+      ],
+      "plans": [
+        {
+          "id": "lightspeed-p01",
+          "name": "轻量版",
+          "quotaText": "69GB/月（另有59GB记录）",
+          "quotaGB": 69,
+          "quotaType": "monthly",
+          "quotaNote": "另有59GB记录",
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 99,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p02",
+          "name": "极速版",
+          "quotaText": "168GB/月",
+          "quotaGB": 168,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p03",
+          "name": "流光版",
+          "quotaText": "268GB/月",
+          "quotaGB": 268,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 34,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p04",
+          "name": "量子版",
+          "quotaText": "568GB/月",
+          "quotaGB": 568,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 68,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p05",
+          "name": "无界版",
+          "quotaText": "900GB/月",
+          "quotaGB": 900,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 138,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p06",
+          "name": "147流量包",
+          "quotaText": "247GB总量",
+          "quotaGB": 247,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 147
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "lightspeed-p07",
+          "name": "定制版",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "其他历史档案另列 ¥17/月110GB、¥23/月148GB、¥90/年59GB（折合¥7.50/月）及 ¥680/1TB 一次性包；不同来源的流光/量子/无界流量或价格亦有差异。不可合并为同一时点在售套餐，不直接以最低历史价格作购买承诺。",
+        "长周期折扣与优惠码能否叠加、退款限制：下单前核对；不推算未经确认的折后价。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "公开资料宣称 IEPL/IPLC，亦有隧道中转说法，物理线路未验证。"
+        },
+        {
+          "label": "节点",
+          "text": "历史档案标注香港20、台湾5、日本10、新加坡10、美国10、马来西亚2，英法德、土耳其、泰国、巴西各至少1；另有69个节点口径，非实时数量，不将分区数据强行加总为69。"
+        },
+        {
+          "label": "协议",
+          "text": "历史样本出现 VLESS、Shadowsocks、AnyTLS；当前订阅权限需确认。"
+        },
+        {
+          "label": "客户端",
+          "text": "公开记录自研客户端、Clash、Shadowrocket 订阅导入；具体系统、设备限制、支付方式及售后以客服/结算页面为准。部分档案称不支持退款。"
+        }
+      ],
+      "clientNote": "公开记录自研客户端、Clash、Shadowrocket 订阅导入；具体系统、设备限制、支付方式及售后以客服/结算页面为准。部分档案称不支持退款。",
+      "evidence": [
+        {
+          "text": "第三方报告：2026-08-11 14:32，MAI-TEST-BOT / 联通5Gbps，平均下载约481Mbps、RTT约80ms（机场V报告）。原始截图未导入，非本站实测，不能视为当前速度或长期稳定性。",
+          "date": "2026-08-11",
+          "urls": [],
+          "kind": "third-party"
+        }
+      ],
+      "scenarios": [
+        "低用量可比较轻量年包；日常较大用量可比较极速、流光档；低频备用可比较按量包。先短周期验证自身网络表现，不保证特定服务解锁。"
+      ],
+      "sources": [
+        {
+          "text": "近期套餐及节点历史档案：https://aiwangluounk.my/brands/guangsuyun/",
+          "urls": [
+            "https://aiwangluounk.my/brands/guangsuyun/"
+          ]
+        },
+        {
+          "text": "另一价格版本、历史测试：https://jichangv.world/jichang/guangsuyun/",
+          "urls": [
+            "https://jichangv.world/jichang/guangsuyun/"
+          ]
+        },
+        {
+          "text": "旧入门价格参考：https://jichangwenda.org/compare/guangsu-vs-xingdaomeng/",
+          "urls": [
+            "https://jichangwenda.org/compare/guangsu-vs-xingdaomeng/"
+          ]
+        },
+        {
+          "text": "用户确认优惠码AMM为8折；未独立验券。公开来源可能相互转载，实际价格、线路和节点数量以购买时确认结果为准。遵循总索引规则。",
+          "urls": []
+        }
+      ]
+    },
+    {
+      "id": "stardream",
+      "name": "星岛梦",
+      "displayName": "星岛梦 StarDream",
+      "english": "StarDream",
+      "alias": "XingDaoMeng / XDM",
+      "order": 20,
+      "orderFixed": false,
+      "positioning": "以专线为卖点，提供轻量年付、大流量月付及一次性流量包；公开资料称2020年运营，未独立验证。",
+      "promoUrl": "https://vip05.xdmaffvip.com/#/?code=8OfXD5OF",
+      "officialNote": null,
+      "checkedAt": "2026-12-01",
+      "coupon": {
+        "code": "nmw888",
+        "discountRate": null,
+        "status": "unconfirmed",
+        "note": "nmw888（用户指定）；公开资料多标注新人9折，用户未明确本品牌折扣比例，当前结算折扣及适用档位未确认，不归入已核实8折名单。"
+      },
+      "index": {
+        "minMonthlyText": "¥25（超量150G，150GB/月；另有双专线低价记录）",
+        "minYearlyText": "¥96",
+        "yearlyPerMonthText": "¥8.00"
+      },
+      "minMonthly": {
+        "planId": "stardream-p02",
+        "plan": "超量150G",
+        "price": 25,
+        "quotaText": "150GB/月"
+      },
+      "minYearly": {
+        "planId": "stardream-p01",
+        "plan": "贴心小包",
+        "total": 96,
+        "perMonth": 8,
+        "quotaText": "60GB/月"
+      },
+      "referenceLines": [
+        "主参考档：月付 ¥25（150GB/月）；年付 ¥96（60GB/月），折合 ¥8.00/月。以下为公开档案标价，非实时在售确认。"
+      ],
+      "plans": [
+        {
+          "id": "stardream-p01",
+          "name": "贴心小包",
+          "quotaText": "60GB/月",
+          "quotaGB": 60,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": 96,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p02",
+          "name": "超量150G",
+          "quotaText": "150GB/月",
+          "quotaGB": 150,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 25,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p03",
+          "name": "进阶/澎湃300G",
+          "quotaText": "300GB/月",
+          "quotaGB": 300,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 50,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p04",
+          "name": "闪光500G",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 70,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p05",
+          "name": "旗舰1T",
+          "quotaText": "1TB/月",
+          "quotaGB": 1000,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 130,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p06",
+          "name": "不限时100",
+          "quotaText": "100GB总量",
+          "quotaGB": 100,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 100
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p07",
+          "name": "不限时300",
+          "quotaText": "300GB总量",
+          "quotaGB": 300,
+          "quotaType": "total",
+          "quotaNote": null,
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 300
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p08",
+          "name": "不限时1TB档",
+          "quotaText": "1TB总量（另有500GB记录）",
+          "quotaGB": 1000,
+          "quotaType": "total",
+          "quotaNote": "另有500GB记录",
+          "prices": {
+            "monthly": null,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": 600
+          },
+          "startingFrom": []
+        },
+        {
+          "id": "stardream-p09",
+          "name": "定制套餐",
+          "quotaText": "500GB/月",
+          "quotaGB": 500,
+          "quotaType": "monthly",
+          "quotaNote": null,
+          "prices": {
+            "monthly": 680,
+            "quarterly": null,
+            "halfYear": null,
+            "yearly": null,
+            "twoYear": null,
+            "threeYear": null,
+            "oneTime": null
+          },
+          "startingFrom": []
+        }
+      ],
+      "planNotes": [
+        "其他公开资料另列双专线档 ¥16/月100GB、¥32/月240GB，未确认是否与上表同时在售。不限时1TB档实际额度存在冲突；周期优惠与优惠码不能默认叠加。"
+      ],
+      "network": [
+        {
+          "label": "线路",
+          "text": "公开资料宣称企业级 IPLC/IEPL 内网专线，未独立验证；双专线名称不证明独立容灾能力。"
+        },
+        {
+          "label": "节点",
+          "text": "历史资料称71个、10地区：香港20，美国、日本、台湾、新加坡各10，马来西亚5，英国、德国各2，土耳其、泰国各1；另有70个订阅样本，非实时数量。"
+        },
+        {
+          "label": "协议",
+          "text": "第三方客服记录 VLESS + AnyTLS，旧资料另列 Trojan/SS；以实际订阅为准。"
+        },
+        {
+          "label": "客户端",
+          "text": "公开记录支持通用订阅、Clash/Shadowrocket 等，复制入口可能需向客服获取；设备不限为公开宣传，实际限制、支付、试用、退款请核对购买页面。"
+        }
+      ],
+      "clientNote": "公开记录支持通用订阅、Clash/Shadowrocket 等，复制入口可能需向客服获取；设备不限为公开宣传，实际限制、支付、试用、退款请核对购买页面。",
+      "evidence": [
+        {
+          "text": "第三方报告：2026-08-11 01:48，MAI-TEST-BOT / 联通5Gbps，平均下载约345Mbps、RTT约113ms（机场V报告）。无自有原图，非本站实测，不保证当前网络性能。",
+          "date": "2026-08-11",
+          "urls": [],
+          "kind": "third-party"
+        }
+      ],
+      "scenarios": [
+        "低频用户比较60GB年付档；日常用户比较150GB月付；较高流量需求比较300GB至1TB档；备用需求比较一次性包。先验证实际线路及订阅权限再考虑长期付费。"
+      ],
+      "sources": [
+        {
+          "text": "套餐及历史测速：https://jichangv.world/jichang/xingdaomeng/",
+          "urls": [
+            "https://jichangv.world/jichang/xingdaomeng/"
+          ]
+        },
+        {
+          "text": "订阅与一次性包冲突：https://jichangtan.com/airports/xingdaomeng/",
+          "urls": [
+            "https://jichangtan.com/airports/xingdaomeng/"
+          ]
+        },
+        {
+          "text": "节点地区数量：https://jichangfangyuan.co/liang/xingdaomeng/",
+          "urls": [
+            "https://jichangfangyuan.co/liang/xingdaomeng/"
+          ]
+        },
+        {
+          "text": "近期年付资料：https://jichangy.pro/scenes/budget/",
+          "urls": [
+            "https://jichangy.pro/scenes/budget/"
+          ]
+        },
+        {
+          "text": "另一月付价格版本：https://www.jichangtuijian.rest/airport/stardream/",
+          "urls": [
+            "https://www.jichangtuijian.rest/airport/stardream/"
+          ]
+        },
+        {
+          "text": "优惠码由用户指定；公开资料9折未现场验券。遵守总索引规则，不把历史资料冒充实时在售或本站实测。",
+          "urls": []
+        }
+      ]
+    }
+  ]
+}

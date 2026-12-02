@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { staticPages } from '../lib/pages';
+import { SITE } from '../lib/site';
+const info = staticPages.find((p) => p.path === '/contact/')!;
+const email: string | null = SITE.contactEmail;
+---
+<Base title={info.title} description={info.description} path={info.path} noindex={!info.indexable} crumbs={[{ label: '联系与纠错' }]}>
+  <article class="prose">
+    <h1>联系与纠错</h1>
+    <p class="meta-line"><span>最后实质更新 <time datetime="2026-12-01">2026-12-01</time></span></p>
+    <p>本站的价格、套餐、优惠码与兼容性信息来自公开资料的整理，难免与品牌当前的实际情况存在差异。无论你是读者还是品牌方，都欢迎指出错误或提供新的证据。</p>
+
+    <h2>联系方式</h2>
+    {email ? (
+      <p>请发送邮件至 <a href={`mailto:${email}`}>{email}</a>，标题注明“纠错”与涉及的页面地址。</p>
+    ) : (
+      <p class="notice warn">纠错邮箱尚未公布：站点处于上线准备阶段，站长确认联系邮箱后会在本页公布。在此之前本页不会被搜索引擎收录。</p>
+    )}
+
+    <h2>提交纠错时请包含</h2>
+    <ol>
+      <li><strong>涉及的页面地址</strong>与具体位置（例如某品牌档案页的某个套餐、某一列价格）。</li>
+      <li><strong>你认为正确的信息</strong>，以及它的日期。</li>
+      <li><strong>可核对的依据</strong>：例如品牌官方公告、购买页或账户中心的截图。截图请先遮盖账号、订阅链接、IP、二维码等敏感内容。</li>
+      <li>如果你代表品牌方，请说明身份；要把某个套餐标为“官方明确支持 Shadowrocket”，需要提供写明适用套餐的书面说明。</li>
+    </ol>
+
+    <h2>我们如何处理</h2>
+    <ul>
+      <li>核对你提供的依据与日期；可以确认的，更新数据并修改页面的“最后实质更新”日期。</li>
+      <li>与现有资料冲突但无法判断孰对孰错时，两种说法并列标注，不强行选择其一。</li>
+      <li>无法核对的信息不会被写成事实，但可能以“读者反馈、未核实”的方式记录。</li>
+      <li>不接受以付费、换链等方式修改兼容性状态或展示内容的请求；商业合作关系见 <a href="/about/">推广披露</a>。</li>
+    </ul>
+
+    <h2>请不要发送</h2>
+    <ul>
+      <li>你的订阅链接、token、机场账号、密码、Apple ID。</li>
+      <li>未经授权的他人截图、聊天记录或个人信息。</li>
+      <li>索取节点、账号、安装包的请求——本站不提供这些内容。</li>
+    </ul>
+    <p>关于本站如何对待数据，见 <a href="/privacy/">隐私说明</a>。</p>
+  </article>
+</Base>

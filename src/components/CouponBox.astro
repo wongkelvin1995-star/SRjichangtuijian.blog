@@ -1,0 +1,18 @@
+---
+import type { Brand } from '../lib/brands';
+import UserBtn from './UserBtn.astro';
+interface Props { brand: Brand; compact?: boolean }
+const { brand, compact = false } = Astro.props;
+const c = brand.coupon;
+const statusText = c.status === 'user-confirmed-80' ? '8 折（站长已核验可用，2026-12-02）' : '折扣未确认（公开参考新人 9 折，未验券）';
+---
+<div>
+  <div class="coupon">
+    <span class="muted small">优惠码</span>
+    <code>{c.code}</code>
+    <button type="button" class="btn copy-btn" data-copy={c.code} aria-label={`复制${brand.displayName}优惠码 ${c.code}`}>复制</button>
+    <UserBtn act="coupon" id={brand.id} name={brand.displayName} compact />
+    <span class="copy-msg" data-copy-msg role="status" aria-live="polite"></span>
+  </div>
+  <p class="small muted" style="margin:.4em 0 0">{statusText}{!compact && `。${c.note.replace(/^[^；。]*[；。]\s*/, '')}`}</p>
+</div>

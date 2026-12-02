@@ -1,0 +1,309 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import BrandCard from '../components/BrandCard.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { brands, compatEntries, STATUS_META, STATUS_ORDER, fmt, fmt2, type CompatStatus } from '../lib/brands';
+import { APPSTORE } from '../data/appstore';
+import { SITE } from '../lib/site';
+import { pageMap, SECTION_ORDER } from '../lib/pages';
+import { toPath } from '../lib/site';
+
+const pages = await pageMap();
+const pick = (routes: string[]) => routes.map((r) => pages.get(toPath(r))).filter((p) => p !== undefined);
+const guideRoute = pick(SECTION_ORDER.guide);
+const helpRoute = pick(SECTION_ORDER.help.slice(0, 6));
+const statusOrder: CompatStatus[] = STATUS_ORDER;
+const count = (s: CompatStatus) => compatEntries.filter((e) => e.status === s).length;
+const cheapestYear = [...brands].filter((b) => b.minYearly).sort((a, b) => a.minYearly!.perMonth - b.minYearly!.perMonth)[0];
+const cheapestMonth = [...brands].filter((b) => b.minMonthly).sort((a, b) => a.minMonthly!.price - b.minMonthly!.price)[0];
+const lingdong = brands[0];
+
+const faqs = [
+  { q: '小火箭机场推荐里，“机场”和 Shadowrocket 是什么关系？', a: 'Shadowrocket（小火箭）是苹果设备上的代理客户端，本身不带任何服务器；“机场”是出售节点订阅的服务商。两者分别付费：应用在 App Store 买断，机场按周期或流量购买。所以“小火箭机场”“SR 机场”指的是订阅能被小火箭导入的服务商，并不是某个官方认证。' },
+  { q: '有人把小火箭叫作“小火箭 VPN”或“小火箭梯子”，准确吗？', a: '这是口语叫法。小火箭启动时会添加系统 VPN 配置，但它使用的是代理协议并支持按规则分流，线路需要自己提供，与自带服务器的传统 VPN 应用不同。' },
+  { q: '本站的 20 家机场是按速度或稳定性排名的吗？', a: '不是。页面顺序是编辑展示顺序：前 12 位固定，灵动云为固定主推，并且站内前往品牌的链接属于商业推广链接。本站没有自有的同条件长期实测数据，因此不发布性能排行榜或评分。' },
+  { q: '哪些机场已经确认支持 Shadowrocket？', a: `截至 ${APPSTORE.checkedAt}，本站记录的 ${compatEntries.length} 个套餐中，“已实测”和“官方明确支持”都是 0 条。部分品牌有公开资料提及或可向客服申请第三方订阅，这些都需要你在付费前自行确认，本站不把它们写成“支持”。` },
+  { q: '2026 年选小火箭机场，和往年有什么不同的注意点？', a: '方法没有变：先确认具体套餐是否开放可导入的订阅，再看流量与周期，最后比较价格。本站资料的核对日期标注在每个品牌档案里（当前为 2026-12-01 的公开资料检索），不会把历史记录写成当年实时状态；有足够的年度证据后才会单独建立年度专题。' },
+  { q: '小火箭应用多少钱？和机场订阅是一笔钱吗？', a: `不是一笔钱。${APPSTORE.checkedAt} 核对美区 App Store 页面时，Shadowrocket 标价为 ${APPSTORE.price}，属于一次性购买；其他地区价格以当地商店为准。机场订阅另外计费，本站档案中的最低记录月付在 ${fmt(cheapestMonth.minMonthly!.price)} 起，均为历史标价。` },
+];
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.origin + '/',
+  inLanguage: 'zh-CN',
+  description: SITE.home.description,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.origin + '/' },
+};
+---
+<Base title={SITE.home.title} description={SITE.home.description} path="/" jsonld={[websiteLd]}>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">独立第三方 · 苹果设备选购与兼容性</span>
+      <h1>{SITE.home.h1}</h1>
+      <p class="lead">Shadowrocket（小火箭）只是客户端，不附带任何节点；能不能用，取决于你买的那一档机场套餐是否提供它能导入的订阅。本站把 20 家机场的公开套餐、优惠码与订阅线索逐条标上证据状态，帮你在付费前先把这件事问清楚。</p>
+      <div class="btn-row">
+        <a class="btn primary" href="/compatibility/">查看兼容性矩阵</a>
+        <a class="btn" href="/tools/match/">按预算匹配套餐</a>
+        <a class="btn ghost" href="/guide/start/">新手使用指南</a>
+      </div>
+      <p class="small muted" style="margin-top:16px">本站不是 Shadowrocket 开发者、Apple 或任何机场的官方网站；部分前往品牌的链接为商业推广链接，详见 <a href="/about/">编辑政策与推广披露</a>。</p>
+    </div>
+    <div class="hero-art"><HeroArt /></div>
+  </section>
+
+  <section class="block" aria-labelledby="quick-h">
+    <h2 id="quick-h" class="sr-only">快速入口</h2>
+    <div class="grid">
+      <a class="card glass c6" href="/compatibility/">
+        <span class="eyebrow">Compatibility</span>
+        <h3>订阅兼容性矩阵</h3>
+        <p class="muted">按品牌和套餐查看 Shadowrocket 订阅的证据状态：公开资料提及、条件申请、历史限制或未确认。未知一律不算支持。</p>
+        <span class="more">打开矩阵 →</span>
+      </a>
+      <a class="card glass c3 sm-half" href="/download/">
+        <span class="eyebrow">Download</span>
+        <h3>正版下载</h3>
+        <p class="muted">唯一正规渠道是 App Store。附商店页面核对记录。</p>
+        <span class="more">下载说明 →</span>
+      </a>
+      <a class="card glass c3 sm-half" href="/tools/diagnostics/">
+        <span class="eyebrow">Diagnostics</span>
+        <h3>故障自查</h3>
+        <p class="muted">几个问题定位：网络、到期、权限、格式还是 DNS。</p>
+        <span class="more">开始自查 →</span>
+      </a>
+      <a class="card glass c4 sm-half" href="/prices/">
+        <span class="eyebrow">Pricing</span>
+        <h3>套餐与价格</h3>
+        <p class="muted">20 家机场 {compatEntries.length} 个套餐的历史标价，年付统一折算到月。</p>
+        <span class="more">看价格 →</span>
+      </a>
+      <a class="card glass c4 sm-half" href="/coupons/">
+        <span class="eyebrow">Coupons</span>
+        <h3>优惠码</h3>
+        <p class="muted">20 个优惠码均为站长核验可用的 8 折；附已知的不适用套餐。</p>
+        <span class="more">看优惠码 →</span>
+      </a>
+      <a class="card glass c4" href="/buy/">
+        <span class="eyebrow">Checklist</span>
+        <h3>购买前检查</h3>
+        <p class="muted">订阅权限、格式、流量周期、设备数与退款，付费前逐项核对。</p>
+        <span class="more">看清单 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="diff-h">
+    <div class="section-head">
+      <h2 id="diff-h">先分清：应用是应用，机场是机场</h2>
+      <p>很多“小火箭用不了”的问题，其实出在购买前没分清这两样东西。</p>
+    </div>
+    <div class="grid">
+      <div class="card c4">
+        <h3>Shadowrocket（小火箭）</h3>
+        <p>苹果设备上的代理客户端，在 App Store 付费下载。负责导入订阅、解析节点、按规则分流。{APPSTORE.serverStatementZh}</p>
+        <p class="small"><a href="/guide/what-is-shadowrocket/">Shadowrocket 是什么 →</a></p>
+      </div>
+      <div class="card c4">
+        <h3>机场（订阅服务商）</h3>
+        <p>出售节点使用权与流量额度的服务商。它决定你能连到哪里、每月有多少流量，以及<strong>是否给你一条小火箭能导入的订阅链接</strong>。</p>
+        <p class="small"><a href="/subscriptions/">订阅选购指南 →</a></p>
+      </div>
+      <div class="card c4">
+        <h3>两者之间的那道坎</h3>
+        <p>机场“有 iOS 客户端”“支持 Clash”或“用了某个协议”，都不能推导出“支持 Shadowrocket”。有的只对个别套餐开放第三方订阅，有的需要找客服申请。</p>
+        <p class="small"><a href="/subscriptions/format/">订阅链接与格式识别 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="status-h">
+    <div class="section-head">
+      <h2 id="status-h">兼容性状态怎么读</h2>
+      <p>七种状态，只有前两种计入“确认兼容”。下面的数字是本站当前的真实统计。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col" class="num">当前套餐数</th></tr></thead>
+        <tbody>
+          {statusOrder.map((s) => (<tr><th scope="row"><StatusBadge status={s} /></th><td>{STATUS_META[s].desc}</td><td class="num">{count(s)}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">本站尚未对任何机场做授权实测，也没有取得带套餐说明的官方书面证据，所以前两行为 0。这不是说这些机场不能用，而是说没有证据可以替你下结论。</p>
+  </section>
+
+  <section class="block" aria-labelledby="brands-h">
+    <div class="section-head">
+      <h2 id="brands-h">20 家机场编辑档案</h2>
+      <p>按编辑展示顺序排列（前 12 位固定，{lingdong.displayName}为固定主推），不是测速或稳定性排名。价格为未折扣的历史标价。</p>
+    </div>
+    <div class="notice">推广披露：卡片上的“前往”按钮是带邀请参数的商业推广链接，你通过它购买时本站可能获得佣金，这不影响你支付的价格，也不改变本页的证据标注。{lingdong.displayName}的第三方订阅仅“破晓”“凌霄”两档可联系客服申请，能否导入 Shadowrocket 未经核实。</div>
+    <div class="brand-grid">
+      {brands.map((b) => <BrandCard brand={b} />)}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="budget-h">
+    <div class="section-head">
+      <h2 id="budget-h">按预算选购</h2>
+      <p>先估算用量，再看周期，最后才比价格。</p>
+    </div>
+    <div class="grid">
+      <a class="card c4" href="/prices/budget/">
+        <h3>低预算与轻度使用</h3>
+        <p class="muted">档案里折合月价最低的年付档是{cheapestYear.displayName}“{cheapestYear.minYearly!.plan}”：{fmt(cheapestYear.minYearly!.total)}/年、{cheapestYear.minYearly!.quotaText}，折合 {fmt2(cheapestYear.minYearly!.perMonth)}/月。低价年包流量小、需一次付清，且通常不在第三方订阅开放范围内。</p>
+        <span class="more">低预算怎么选 →</span>
+      </a>
+      <a class="card c4" href="/prices/billing/">
+        <h3>月付、年付还是按量</h3>
+        <p class="muted">周期包按月重置，一次性流量包按总量计、用完为止，两者不能直接比单价。不确定服务是否合适时，先选短周期。</p>
+        <span class="more">计费方式对比 →</span>
+      </a>
+      <a class="card c4" href="/tools/traffic/">
+        <h3>我每月要多少流量</h3>
+        <p class="muted">用速率 × 时长估算：看视频、开会、刷网页的用量差别很大。估算器同时给出 GB 与 GiB 两种结果。</p>
+        <span class="more">打开流量估算器 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="matrix-h">
+    <div class="section-head">
+      <h2 id="matrix-h">订阅兼容矩阵（品牌概览）</h2>
+      <p>这里是品牌级摘要；套餐级明细、筛选与来源见 <a href="/compatibility/">完整矩阵</a>。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">品牌</th><th scope="col">证据状态</th><th scope="col">资料中的客户端与订阅线索</th></tr></thead>
+        <tbody>
+          {brands.map((b) => (
+            <tr>
+              <th scope="row"><a href={`/brands/${b.id}/`}>{b.displayName}</a></th>
+              <td><div class="badges">{[...new Set(compatEntries.filter((e) => e.brandId === b.id).map((e) => e.status))].map((s) => <StatusBadge status={s} short />)}</div></td>
+              <td class="small">{b.clientNote}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="research-h">
+    <div class="section-head">
+      <h2 id="research-h">线路研究</h2>
+      <p>“稳定”“高速”“专线”都需要翻译成可以核对的指标。</p>
+    </div>
+    <div class="grid">
+      <a class="card c4" href="/research/stability/"><h3>稳定性与晚高峰</h3><p class="muted">什么叫稳定、为什么没有“稳定机场排名”、怎样自己做 7 天观察记录。</p><span class="more">阅读 →</span></a>
+      <a class="card c4" href="/research/speed/"><h3>速度、延迟与测试解读</h3><p class="muted">延迟不是速度，浏览器测速也不是节点测速。附资料中第三方记录的读法。</p><span class="more">阅读 →</span></a>
+      <a class="card c4" href="/research/lines/"><h3>专线、中转与直连</h3><p class="muted">IPLC、IEPL、BGP 的一般差异，以及宣传中的线路说法该怎么核对。</p><span class="more">阅读 →</span></a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="devices-h">
+    <div class="section-head">
+      <h2 id="devices-h">苹果设备</h2>
+      <p>{APPSTORE.checkedAt} 核对的美区商店页面列出的设备：{APPSTORE.devices.join('、')}。系统版本要求以商店页面为准。</p>
+    </div>
+    <div class="grid">
+      <a class="card c3 sm-half" href="/devices/iphone/"><h3>iPhone</h3><p class="muted">蜂窝与 Wi-Fi 切换、流量估算、后台与省电。</p><span class="more">查看 →</span></a>
+      <a class="card c3 sm-half" href="/devices/ipad/"><h3>iPad</h3><p class="muted">大屏视频用量、多设备同时在线的套餐限制。</p><span class="more">查看 →</span></a>
+      <a class="card c3 sm-half" href="/devices/mac/"><h3>Mac</h3><p class="muted">“小火箭 Mac 版”的真实情况与取舍。</p><span class="more">查看 →</span></a>
+      <a class="card c3 sm-half" href="/devices/ios/"><h3>iOS 选购总览</h3><p class="muted">苹果用户选机场与其他平台不同的地方。</p><span class="more">查看 →</span></a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="dl-h">
+    <div class="grid">
+      <div class="card glass c7">
+        <span class="eyebrow">App Store</span>
+        <h2 id="dl-h">正版下载只有一个入口</h2>
+        <p>Shadowrocket 由 {APPSTORE.seller} 在 App Store 发布。不存在需要从网页下载安装包的“官网版”；共享 Apple ID、IPA 安装包、所谓破解版都伴随账号与数据风险。本站不是官网，只提供指向商店页面的链接与核对记录。</p>
+        <div class="btn-row">
+          <a class="btn primary" href="/download/">正版下载说明</a>
+          <a class="btn" href={APPSTORE.url} target="_blank" rel="noopener">App Store 页面<span class="sr-only">，新窗口打开</span></a>
+        </div>
+      </div>
+      <div class="card c5">
+        <h3>商店页面快照（{APPSTORE.checkedAt}）</h3>
+        <dl class="kv">
+          <dt>地区</dt><dd>{APPSTORE.storefront}</dd>
+          <dt>标价</dt><dd>{APPSTORE.price}</dd>
+          <dt>设备</dt><dd>{APPSTORE.devices.join('、')}</dd>
+          <dt>所见版本</dt><dd>{APPSTORE.versionSeen}</dd>
+        </dl>
+        <p class="small muted">单次核对记录，非实时；其他地区以当地商店为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="guide-h">
+    <div class="section-head">
+      <h2 id="guide-h">教程路线</h2>
+      <p>按实际使用顺序排列，从认识应用到规则与 DNS。</p>
+    </div>
+    <ol class="link-list" style="padding:0">
+      {guideRoute.map((p, i) => <li><a href={p.path}>{i + 1}. {p.title.split(/[｜？?：:]/)[0]}<span>{p.summary}</span></a></li>)}
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="help-h">
+    <div class="section-head">
+      <h2 id="help-h">故障自查</h2>
+      <p>先用 <a href="/tools/diagnostics/">故障自查助手</a> 定位方向，再读对应的排查文章。</p>
+    </div>
+    <ul class="link-list">
+      {helpRoute.map((p) => <li><a href={p.path}>{p.title.split(/[｜？?：:]/)[0]}<span>{p.summary}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="test-h">
+    <div class="section-head">
+      <h2 id="test-h">测试资料与局限</h2>
+    </div>
+    <div class="grid">
+      <div class="card c7">
+        <h3>本站目前没有自有实测</h3>
+        <p>我们没有导入任何自有的原始测速截图，因此站内不存在“本站实测”的速度、延迟或在线率数字，也没有实时状态灯。品牌档案中出现的测试数据全部来自第三方历史公开报告，标注了日期、环境和来源站点，并说明了各自的局限。</p>
+        <p class="small"><a href="/research/speed/">如何解读这些第三方记录 →</a></p>
+      </div>
+      <div class="card c5">
+        <h3>以后如果做实测，会记录什么</h3>
+        <ul class="small">
+          <li>实际日期、设备型号、系统与应用版本</li>
+          <li>地区与运营商（适当脱敏）、网络类型</li>
+          <li>测试目标、方法与指标定义</li>
+          <li>去除 IP、账号、token、二维码后的原图</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-h">
+    <div class="section-head"><h2 id="faq-h">常见问题</h2></div>
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="block" aria-labelledby="policy-h">
+    <div class="grid">
+      <div class="card c6">
+        <h2 id="policy-h">编辑政策与资料来源</h2>
+        <p>品牌数据来自用户提供的 20 家机场合并资料（公开资料检索，核对日期 2026-12-01），应用信息来自 App Store 商店页面。来源冲突时并列标注，缺失的字段留空而不是填 0。更新日期只在内容有实质变化时修改。</p>
+        <p class="small"><a href="/about/">阅读完整编辑政策 →</a></p>
+      </div>
+      <div class="card c6">
+        <h2>纠错与联系</h2>
+        <p>如果你是品牌方或用户，发现价格、套餐、优惠码或兼容性信息与当前情况不符，欢迎提交带日期的证据。请不要发送订阅链接、账号或密码。</p>
+        <p class="small"><a href="/contact/">如何提交纠错 →</a> · <a href="/privacy/">隐私说明 →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

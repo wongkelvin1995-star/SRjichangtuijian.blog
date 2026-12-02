@@ -1,0 +1,32 @@
+---
+import { PERIODS, compatForPlan, fmt, type Brand } from '../lib/brands';
+import StatusBadge from './StatusBadge.astro';
+interface Props { brand: Brand; showCompat?: boolean }
+const { brand: b, showCompat = true } = Astro.props;
+const used = PERIODS.filter((p) => b.plans.some((pl) => pl.prices[p.key] != null));
+---
+<div class="table-wrap">
+  <table>
+    <caption>{b.displayName}套餐标价（人民币元，未折扣；“—”表示所选档案未列该周期，不代表免费或停售；“起”为起价）</caption>
+    <thead>
+      <tr>
+        <th scope="col">套餐</th>
+        <th scope="col">流量</th>
+        {used.map((p) => <th scope="col" class="num">{p.label}</th>)}
+        {showCompat && <th scope="col">小火箭订阅证据</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {b.plans.map((pl) => (
+        <tr id={pl.id}>
+          <th scope="row">{pl.name}</th>
+          <td>{pl.quotaText}</td>
+          {used.map((p) => (
+            <td class="num">{pl.prices[p.key] == null ? '—' : `${fmt(pl.prices[p.key])}${pl.startingFrom.includes(p.key) ? ' 起' : ''}`}</td>
+          ))}
+          {showCompat && <td><StatusBadge status={compatForPlan(b, pl).status} short /></td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

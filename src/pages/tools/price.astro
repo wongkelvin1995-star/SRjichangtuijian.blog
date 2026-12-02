@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import { staticPages } from '../../lib/pages';
+import { calcPrice } from '../../lib/tools';
+import { brands, fmt, fmt2 } from '../../lib/brands';
+const info = staticPages.find((p) => p.path === '/tools/price/')!;
+const lingdong = brands[0];
+const ex1 = calcPrice({ amount: lingdong.minYearly!.total, months: 12 });
+const fufeng = lingdong.plans[0];
+const ex2 = calcPrice({ amount: fufeng.prices.monthly, months: 1, discountRate: 0.8 });
+---
+<Base title={info.title} description={info.description} path={info.path} crumbs={[{ label: '工具', href: '/tools/' }, { label: '价格计算器' }]}>
+  <span class="eyebrow">Price Calculator</span>
+  <h1>机场套餐价格计算器</h1>
+  <div class="prose">
+    <p>把一个套餐的总价换算成“折合每月多少钱”，并在优惠码确实适用时算出折后价和节省金额。它只做算术：<strong>结果不是结算页的报价，也不代表优惠码一定可用</strong>。</p>
+  </div>
+
+  <div class="grid" style="margin-top:24px">
+    <form class="card tool c7" data-price novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pr-amount">套餐金额（元）</label>
+          <input id="pr-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="99" aria-describedby="pr-amount-h" />
+          <span class="help" id="pr-amount-h">该周期一次支付的总价，不能为负数。</span>
+        </div>
+        <div class="field">
+          <label for="pr-months">覆盖月数</label>
+          <input id="pr-months" name="months" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="pr-months-h" />
+          <span class="help" id="pr-months-h">正整数：月付 1、季付 3、半年 6、年付 12。</span>
+        </div>
+        <div class="field">
+          <label for="pr-rate">折扣</label>
+          <select id="pr-rate" name="rate">
+            <option value="">不使用优惠 / 不确定是否适用</option>
+            <option value="0.8">8 折（×0.8）</option>
+            <option value="0.9">9 折（×0.9）</option>
+            <option value="custom">自定义折扣率</option>
+          </select>
+        </div>
+        <div class="field" data-custom hidden>
+          <label for="pr-custom">自定义折扣率</label>
+          <input id="pr-custom" name="custom" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 0.85" aria-describedby="pr-custom-h" />
+          <span class="help" id="pr-custom-h">0 到 1 之间，0.85 表示 85 折。</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">计算</button>
+        <button class="btn ghost" type="reset">重置</button>
+      </div>
+      <ul class="errors" data-errors role="alert"></ul>
+      <div class="result" data-result aria-live="polite">
+        <noscript>计算器需要启用 JavaScript。未启用时可参考下方的公式与示例手动计算。</noscript>
+      </div>
+      <p class="small muted" style="margin:0">一次性流量包没有“月数”的概念，请不要用它折算月价；可在 <a href="/prices/billing/">计费方式说明</a> 中查看每 GB 的换算。</p>
+    </form>
+
+    <div class="card c5">
+      <h2>公式与示例</h2>
+      <ul>
+        <li>折合每月 = 总价 ÷ 月数（保留两位小数）</li>
+        <li>折后价 = 总价 × 折扣率（仅当该套餐适用且标价未含优惠）</li>
+        <li>节省 = 总价 − 折后价</li>
+      </ul>
+      <p><strong>示例一（只折月）：</strong>{lingdong.displayName}“{lingdong.minYearly!.plan}”档案标价 {fmt(lingdong.minYearly!.total)}/年，{fmt(lingdong.minYearly!.total)} ÷ 12 = {fmt2(ex1.perMonthOriginal)}/月。资料记载该档历史上不适用优惠码，所以不计算折后价。</p>
+      <p><strong>示例二（适用时的 8 折）：</strong>{lingdong.displayName}“{fufeng.name}”月付标价 {fmt(fufeng.prices.monthly)}，若优惠码适用：{fmt(fufeng.prices.monthly)} × 0.8 = {fmt2(ex2.discounted)}，节省 {fmt2(ex2.saved)}。是否适用以结算页为准。</p>
+      <p class="small muted">20 家优惠码均为站长核验可用的 8 折；是否适用于具体套餐以结算页为准。详见 <a href="/coupons/">优惠码与限制</a>。</p>
+    </div>
+  </div>
+</Base>
+<script>
+  import { calcPrice } from '../../lib/tools';
+  const form = document.querySelector<HTMLFormElement>('[data-price]');
+  if (form) {
+    const out = form.querySelector<HTMLElement>('[data-result]')!;
+    const errs = form.querySelector<HTMLElement>('[data-errors]')!;
+    const customWrap = form.querySelector<HTMLElement>('[data-custom]')!;
+    const money = (n: number | null) => (n == null ? '—' : '¥' + n.toFixed(2));
+    const run = () => {
+      const fd = new FormData(form);
+      const sel = String(fd.get('rate') || '');
+      customWrap.hidden = sel !== 'custom';
+      const rate = sel === '' ? null : sel === 'custom' ? String(fd.get('custom') || 'x') : sel;
+      const r = calcPrice({ amount: String(fd.get('amount') ?? ''), months: String(fd.get('months') ?? ''), discountRate: rate });
+      errs.textContent = '';
+      out.textContent = '';
+      form.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
+      if (!r.ok) {
+        r.errors.forEach((e) => {
+          const li = document.createElement('li');
+          li.textContent = e;
+          errs.appendChild(li);
+          const id = e.includes('金额') ? '#pr-amount' : e.includes('月数') ? '#pr-months' : '#pr-custom';
+          form.querySelector(id)?.setAttribute('aria-invalid', 'true');
+        });
+        out.textContent = '请先修正上面的输入。';
+        return;
+      }
+      const dl = document.createElement('dl');
+      const add = (k: string, v: string) => {
+        const dt = document.createElement('dt');
+        dt.textContent = k;
+        const dd = document.createElement('dd');
+        dd.textContent = v;
+        dl.append(dt, dd);
+      };
+      add('原价', money(r.original));
+      add('原价折合每月', money(r.perMonthOriginal));
+      if (r.discounted != null) {
+        add('折后价（仅在适用时）', money(r.discounted));
+        add('折后折合每月', money(r.perMonthDiscounted));
+        add('节省', money(r.saved));
+      } else {
+        add('折后价', '未选择折扣，不计算');
+      }
+      out.appendChild(dl);
+      const note = document.createElement('p');
+      note.className = 'small muted';
+      note.style.margin = '12px 0 0';
+      note.textContent = '算术换算结果，不是结算承诺；实际金额以品牌结算页为准。';
+      out.appendChild(note);
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    form.addEventListener('input', run);
+    form.addEventListener('reset', () => window.setTimeout(run, 0));
+    run();
+  }
+</script>
